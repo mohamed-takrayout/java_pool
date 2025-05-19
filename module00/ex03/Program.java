@@ -1,3 +1,5 @@
+package module00.ex03;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;

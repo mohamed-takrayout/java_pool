@@ -1,10 +1,11 @@
+package module00.ex01;
 import java.util.Scanner;
 
-class Program extends Throwable {
+class Program {
     private static boolean isDivided(int nbr, int dividedBy){
         return (nbr % dividedBy == 0);
     }
-    public static void main(String args[]){
+    public static void main(String[] args){
         int nbr;
         int i;
 
