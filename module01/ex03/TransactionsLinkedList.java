@@ -4,8 +4,8 @@ import java.util.UUID;
 
 public class TransactionsLinkedList implements TransactionsList {
 
-    private TransactionNode begin;
-    private TransactionNode end;
+    private Transaction begin;
+    private Transaction end;
     private int size;
 
     public TransactionsLinkedList() {
@@ -18,16 +18,15 @@ public class TransactionsLinkedList implements TransactionsList {
      */
     @Override
     public void addTransaction(Transaction tr) {
-        TransactionNode trNode = new TransactionNode(tr);
         if (getEnd() == null)
         {
-            setBegin(trNode);
-            setEnd(trNode);
+            setBegin(tr);
+            setEnd(tr);
         }
         else{
-            trNode.previous = this.getEnd();
-            getEnd().next = trNode;
-            this.setEnd(trNode);
+            tr.previous = this.getEnd();
+            getEnd().next = tr;
+            this.setEnd(tr);
         }
         size++;
     }
@@ -37,7 +36,7 @@ public class TransactionsLinkedList implements TransactionsList {
      */
     @Override
     public void removeTransaction(UUID id) {
-        TransactionNode tmp = this.getBegin();
+        Transaction tmp = this.getBegin();
         while (tmp != null){
             if (tmp.getData().getIdentifier().equals(id))
             {
@@ -49,23 +48,27 @@ public class TransactionsLinkedList implements TransactionsList {
                 {
                     setEnd(tmp.previous);
                     getEnd().next = null;
-                    tmp.previous = null;
                 }
                 else if (tmp == getBegin()){
                     setBegin(tmp.next);
                     getBegin().previous = null;
-                    tmp.next = null;
                 }
                 else{
                     tmp.previous.next = tmp.next;
                     tmp.next.previous = tmp.previous;
-                    tmp.next = null;
-                    tmp.previous = null;
                 }
+                tmp.next = null;
+                tmp.previous = null;
+                System.out.println("You are deleting the transaction : {{{{{{{");
+                tmp.getData().printTransaction();
+                System.out.println("}}}}}}}}");
                 size--;
                 break;
             }
             tmp = tmp.next;
+        }
+        if (tmp == null){
+            throw new TransactionNotFoundException("Error there is no transaction with the id ["+id+"]");
         }
     }
 
@@ -75,7 +78,7 @@ public class TransactionsLinkedList implements TransactionsList {
     @Override
     public Transaction[] toArray() {
         Transaction[] trs = new Transaction[size];
-        TransactionNode tmp = this.getBegin();
+        Transaction tmp = this.getBegin();
         int i = 0;
         while (tmp != null)
         {
@@ -88,19 +91,19 @@ public class TransactionsLinkedList implements TransactionsList {
     /**
      * getters
      * */
-    public TransactionNode getEnd() {
+    public Transaction getEnd() {
         return this.end;
     }
-    public TransactionNode getBegin(){
+    public Transaction getBegin(){
         return this.begin;
     }
     /**
      * setters
      */
-    private void setBegin(TransactionNode begin){
+    private void setBegin(Transaction begin){
         this.begin = begin;
     }
-    private void setEnd(TransactionNode end){
+    private void setEnd(Transaction end){
         this.end = end;
     }
 }

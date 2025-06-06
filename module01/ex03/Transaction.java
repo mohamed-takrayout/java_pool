@@ -14,6 +14,8 @@ public class Transaction {
     private User sender;
     private Category category;
     private int transferAmount;
+    public Transaction next;
+    public Transaction previous;
 
     private Transaction(UUID identifier){
         this.identifier = identifier;
@@ -34,6 +36,9 @@ public class Transaction {
 //        System.out.println("---------------------------------------------------------------");
     }
 
+    public Transaction getData(){
+        return this;
+    }
     private void setRecipient(User recipient)
     {
         this.recipient = recipient;

@@ -57,7 +57,7 @@ public class User {
         return (TransactionsLinkedList) transactions;
     }
     public void printTransactions(){
-        TransactionNode tmp = getTransactionList().getBegin();
+        Transaction tmp = getTransactionList().getBegin();
         if (tmp == null){
             System.out.println("no transactions for the user "+ this.getName()+" yet!!!!");
         }
