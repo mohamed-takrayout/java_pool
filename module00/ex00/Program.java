@@ -1,13 +1,20 @@
-package  module00.ex00;
-
-class Program{
-    public static void main(String[] args){
+public class Program {
+    public static void main(String[] args) {
+        int nbr = 749598;
         int sum = 0;
-        int nbr = 479598;
-        do {
-            sum = sum + (nbr % 10);
-            nbr = nbr / 10;
-        } while (nbr > 0);
+
+        sum += nbr % 10;
+        nbr /= 10;
+        sum += nbr % 10;
+        nbr /= 10;
+        sum += nbr % 10;
+        nbr /= 10;
+        sum += nbr % 10;
+        nbr /= 10;
+        sum += nbr % 10;
+        nbr /= 10;
+        sum += nbr % 10;
+        nbr /= 10;
         System.out.println(sum);
     }
 }

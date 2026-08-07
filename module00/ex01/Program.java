@@ -1,42 +1,26 @@
-package module00.ex01;
-import java.util.Scanner;
-
-class Program {
-    private static boolean isDivided(int nbr, int dividedBy){
-        return (nbr % dividedBy == 0);
-    }
-    public static void main(String[] args){
+public class Program {
+    public static void main(String[] args) {
+        java.util.Scanner scanner = new java.util.Scanner(System.in);
         int nbr;
-        int i;
+        int i = 2;
 
-        i = 2;
-        try 
-        {
-            Scanner sc = new Scanner(System.in);
-            System.out.print("->");
-            nbr = sc.nextInt();
-            if (nbr <= 1)
-            {
-                System.err.println("IllegalArgument");
-                System.exit(-1);
-            }
-            while (i <= Math.round(Math.sqrt(nbr)))
-            {
-                if (isDivided(nbr, i)){
-                    System.out.println("false "+ (i - 1));
-                    break ;
-                }
-                if (i == Math.round(Math.sqrt(nbr)))
-                {
-                    System.out.println("true "+ (i - 1));
-                }
-                i++;
-            }
-        }
-        catch (Exception e)
-        {
-            System.err.println("Exception Thrown message : "+ e.getMessage());
+        System.out.print("-> ");
+        nbr = scanner.nextInt();
+        scanner.close();
+        if (nbr <= 1) {
+            System.err.println("ILLegalArgument");
             System.exit(-1);
+        }
+        while (i < nbr) {
+            if (nbr % i == 0) {
+                System.out.println("false "+ (i - 1));
+                break;
+            }
+            if (i * i >= nbr) {
+                System.out.println("true "+ (i - 1));
+                break;
+            }
+            i++;
         }
     }
 }
