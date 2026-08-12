@@ -17,6 +17,7 @@ class Program {
         String input;
 
         while (true) {
+            System.out.print("-> ");
             input = scanner.next();
             if (input.equals(".")) {
                 break;
@@ -24,11 +25,16 @@ class Program {
             students[studentCount] = input;
             if (students[studentCount].length() > 10) {
                 System.err.println("IllegalArgument!!\n  Error: Student name exceeds maximum length of 10 characters.");
-                System.exit(1);
+                System.exit(-1);
             }
             studentCount++;
+            if (studentCount > 10) {
+                System.err.println("IllegalArgument!!\n  Error: Maximum number of students exceeded.");
+                System.exit(-1);
+            }
         }
         while (true) {
+            System.out.print("-> ");
             input = scanner.next();
             if (input.equals(".")) {
                 break;
@@ -67,6 +73,7 @@ class Program {
     */
     private void readAttendance() {
         while (true) {
+            System.out.print("-> ");
             String studentName = scanner.next();
             if (studentName.equals(".")) {
                 break;
