@@ -1,19 +1,19 @@
 import java.util.Scanner;
 
 class Program {
-    private String[] students = new String[10];
+    private final String[] students = new String[10];
     private int studentCount = 0;
-    private String[] classDays = new String[10];
+    private final String[] classDays = new String[10];
     private int classCount = 0;
-    private int[] classTimes = new int[10];
-    private int[] occurrenceTimes = new int[50];
-    private String[] occurrenceDays = new String[50];
-    private int[] occurrenceDates = new int[50];
+    private final int[] classTimes = new int[10];
+    private final int[] occurrenceTimes = new int[50];
+    private final String[] occurrenceDays = new String[50];
+    private final int[] occurrenceDates = new int[50];
     private int occurrenceCount = 0;
-    private int[][] attendance = new int[10][50];
-    private Scanner scanner = new Scanner(System.in);
+    private final int[][] attendance = new int[10][50];
+    private final Scanner scanner = new Scanner(System.in);
     
-    void main() {
+    public void main() {
         String input;
 
         while (true) {
@@ -22,6 +22,10 @@ class Program {
                 break;
             }
             students[studentCount] = input;
+            if (students[studentCount].length() > 10) {
+                System.err.println("IllegalArgument!!\n  Error: Student name exceeds maximum length of 10 characters.");
+                System.exit(1);
+            }
             studentCount++;
         }
         while (true) {
@@ -52,9 +56,16 @@ class Program {
             }
             date++;
         }
-        /*
-         * 4. READ ATTENDANCE
-         */
+
+        readAttendance();
+        displayTimetableHeader();
+        displayStudentAttendance();
+    }
+
+    /*
+    * READ ATTENDANCE
+    */
+    private void readAttendance() {
         while (true) {
             String studentName = scanner.next();
             if (studentName.equals(".")) {
@@ -63,40 +74,55 @@ class Program {
             int time = parseNumber(scanner.next());
             int attendanceDate = parseNumber(scanner.next());
             String status = scanner.next();
-            int studentIndex = findStudent(students, studentCount, studentName);
-            int occurrenceIndex = findOccurrence(occurrenceTimes, occurrenceDates, occurrenceCount, time, attendanceDate);
+            int studentIndex = findStudent(studentName);
+            if (studentIndex == -1) {
+                System.err.println("IllegalArgument!!\n  Error: Student name not found.");
+                System.exit(-1);
+            }
+            int occurrenceIndex = findOccurrence(time, attendanceDate);
+            if (occurrenceIndex == -1) {
+                System.err.println("IllegalArgument!!\n  Error: Class occurrence not found.");
+                System.exit(-1);
+            }
             if (status.equals("HERE")) {
                 attendance[studentIndex][occurrenceIndex] = 1;
             } else {
                 attendance[studentIndex][occurrenceIndex] = -1;
             }
         }
-        /*
-         * 5. DISPLAY TIMETABLE HEADER
-         */
+    }
+
+    /*
+    * DISPLAY TIMETABLE HEADER
+    */
+    private void displayTimetableHeader() {
 
         int i = 0;
-
+        System.out.printf("%10s|"," ");
         while (i < occurrenceCount) {
-            System.out.printf("%4c",' ' , " "+occurrenceTimes[i] + ":00 " + occurrenceDays[i] + " " + occurrenceDates[i] + "|");
+            System.out.printf("%1d:00 %2s %2d|", occurrenceTimes[i], occurrenceDays[i], occurrenceDates[i]);
             i++;
         }
         System.out.println();
-        /*
-         * 6. DISPLAY STUDENTS AND ATTENDANCE
-         */
+        
+    }
+
+    /*
+     * DISPLAY STUDENTS AND ATTENDANCE
+     */
+    private void displayStudentAttendance() {
         int studentIndex = 0;
         while (studentIndex < studentCount) {
-            System.out.print(students[studentIndex] + " |");
+            System.out.printf("%-10s|", students[studentIndex]);
             int occurrenceIndex = 0;
             while (occurrenceIndex < occurrenceCount) {
                 int value = attendance[studentIndex][occurrenceIndex];
                 if (value == 1) {
-                    System.out.print(" 1|");
+                    System.out.printf("%10s|", "1");
                 } else if (value == -1) {
-                    System.out.print(" -1|");
+                    System.out.printf("%10s|", "-1");
                 } else {
-                    System.out.print(" |");
+                    System.out.printf("%10s|", "");
                 }
                 occurrenceIndex++;
             }
@@ -115,12 +141,14 @@ class Program {
         }
         return number;
     }
+    
     private String getWeekDay(int date) {
         String[] days = {"TU","WE","TH","FR","SA","SU","MO"};
         int index = (date - 1) % 7;
         return days[index];
     }
-    private int findStudent(String[] students, int studentCount, String name) {
+
+    private int findStudent(String name) {
         int i = 0;
         while (i < studentCount) {
             if (students[i].equals(name)) {
@@ -130,7 +158,8 @@ class Program {
         }
         return -1;
     }
-    public static int findOccurrence(int[] occurrenceTimes,int[] occurrenceDates, int occurrenceCount, int time, int date) {
+    
+    private int findOccurrence(int time, int date) {
         int i = 0;
         while (i < occurrenceCount) {
             if (occurrenceTimes[i] == time && occurrenceDates[i] == date) {
@@ -140,4 +169,5 @@ class Program {
         }
         return -1;
     }
+
 }
