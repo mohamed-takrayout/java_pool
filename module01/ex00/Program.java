@@ -1,23 +1,33 @@
 package module01.ex00;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Program {
+    private static void printUser(User user) {
+        System.out.println("User name: " + user.getName() +
+                ", Identifier: {" + user.getIdentifier() +
+                "} with balance: " + user.getBalance() + " USD");
+    }
+    private static void printTransaction(Transaction transaction) {
+        System.out.println("Transaction ID: " + transaction.getIdentifier() +
+                ", Transfer Amount: " + transaction.getTransferAmount() + " USD" +
+                ", Category: " + transaction.getCategory() +
+                ", Sender: {" + transaction.getSender().getName() +
+                "} Recipient: {" + transaction.getRecipient().getName() + "}");
+    }
     public static void main(String[] args) {
-        User alva = new User("alva", 7777L);
-        User negro = new User("negro", 1L);
+        User alva = new User(1, "alva", 7777L);
+        User negredo = new User(2, "negredo", 1L);
 
+        System.out.println("Initial users:");
+        printUser(alva);
+        printUser(negredo);
 
-        System.out.println("Hello and welcome to transactions programme !");
+        Transaction outgoing = new Transaction(alva, negredo, -1000L, Transaction.Category.DEBITS);
+        Transaction incoming = new Transaction(negredo, alva, 500L, Transaction.Category.CREDITS);
 
-        System.out.println(alva);
-        System.out.println(negro);
-
-        alva.makeTransaction(alva, 777L, Transaction.Category.CREDITS);
-        negro.makeTransaction(alva, 777L, Transaction.Category.CREDITS);
-        alva.makeTransaction(negro, 777L, Transaction.Category.CREDITS);
-        System.out.println("After transaction");
-        System.out.println(alva);
-        System.out.println(negro);
+        System.out.println("After transactions:");
+        printTransaction(outgoing);
+        printTransaction(incoming);
+        printUser(alva);
+        printUser(negredo);
     }
 }

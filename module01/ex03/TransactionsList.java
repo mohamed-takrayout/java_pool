@@ -3,7 +3,7 @@ package module01.ex03;
 import java.util.UUID;
 
 public interface TransactionsList {
-    void addTransaction(Transaction tr);
-    void removeTransaction(UUID id);
+    void addTransaction(Transaction transaction);
+    void removeTransactionById(UUID id);
     Transaction[] toArray();
 }

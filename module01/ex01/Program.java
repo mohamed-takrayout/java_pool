@@ -1,15 +1,15 @@
 package module01.ex01;
 
 public class Program {
-    public static void main(String[] args){
-        System.out.println("this is main for m01 ex01");
-        User alva1 = new User("alva1", 32);
-        User alva2 = new User("alva2", 32);
-        User alva3 = new User("alva3", 32);
-        User alva4 = new User("alva4", 32);
-        System.out.println(alva1);
-        System.out.println(alva2);
-        System.out.println(alva3);
-        System.out.println(alva4);
+    public static void main(String[] args) {
+        User user1 = new User("Alice", 100);
+        User user2 = new User("Bob", 200);
+        User user3 = new User("Charlie", 300);
+        User user4 = new User("Diana", 400);
+
+        System.out.println(user1);
+        System.out.println(user2);
+        System.out.println(user3);
+        System.out.println(user4);
     }
 }

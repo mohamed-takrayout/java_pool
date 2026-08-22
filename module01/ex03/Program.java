@@ -3,27 +3,36 @@ package module01.ex03;
 import java.util.UUID;
 
 public class Program {
-    public static void main(String[] args){
-        User alva = new User("alva", 100);
-        User negro = new User("negro", 100);
-        alva.makeTransaction(negro, 10);
-        alva.makeTransaction(negro, 5);
-        alva.makeTransaction(negro, 1);
-        alva.printTransactions();
-        negro.printTransactions();
-        System.out.println(alva);
-        System.out.println(negro);
-        try{
-            alva.getTransactionList().removeTransaction(alva.getTransactionList().getEnd().getData().getIdentifier());
-        }
-        catch(Exception e){
-            System.out.println(e.getMessage());
-        }
-        Transaction[] trs = alva.getTransactionList().toArray();
-        System.out.println("(((((((((((((((((((((((((((((((((((((((((");
+    public static void main(String[] args) {
+        User alice = new User("Alice", 1000);
+        User bob = new User("Bob", 500);
 
-        for (Transaction tr : trs) {
-            tr.printTransaction();
+        Transaction tx1 = new Transaction(alice, bob, 100);
+        Transaction tx2 = new Transaction(alice, bob, 50);
+
+        alice.getTransactions().addTransaction(tx1);
+        bob.getTransactions().addTransaction(tx1);
+
+        alice.getTransactions().addTransaction(tx2);
+        bob.getTransactions().addTransaction(tx2);
+
+        System.out.println("Alice's transactions count: " + alice.getTransactions().toArray().length);
+        System.out.println("Bob's transactions count: " + bob.getTransactions().toArray().length);
+        System.out.println();
+
+        System.out.println("Alice's transactions:");
+        for (Transaction tx : alice.getTransactions().toArray()) {
+            System.out.println("  ID: " + tx.getIdentifier() + ", Amount: " + tx.getTransferAmount());
+        }
+        System.out.println();
+
+        System.out.println("Remove Alice's first transaction:");
+        UUID idToRemove = tx1.getIdentifier();
+        alice.getTransactions().removeTransactionById(idToRemove);
+
+        System.out.println("Alice's transactions after removal: " + alice.getTransactions().toArray().length);
+        for (Transaction tx : alice.getTransactions().toArray()) {
+            System.out.println("  ID: " + tx.getIdentifier() + ", Amount: " + tx.getTransferAmount());
         }
     }
 }

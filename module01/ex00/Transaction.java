@@ -14,41 +14,83 @@ public class Transaction {
     private Category category;
     private Long transferAmount;
 
-    private Transaction(UUID identifier){
-        this.identifier = identifier;
-    }
+    public Transaction(User sender, User recipient, Long transferAmount, Category category) {
+        this.identifier = UUID.randomUUID();
 
-    public Transaction(User sender, User recipient, Long transferAmount, Category category) throws Exception {
+        if (sender == null) {
+            System.err.println("Sender is null");
+            System.exit(1);
+        }
+        if (recipient == null) {
+            System.err.println("Recipient is null");
+            System.exit(1);
+        }
+        if (transferAmount == null) {
+            System.err.println("Please Enter A non null amount");
+            System.exit(1);
+        }
+        if (category == null) {
+            System.err.println("Category is null");
+            System.exit(1);
+        }
+        if (category == Category.DEBITS && transferAmount >= 0) {
+            System.err.println("Outgoing transaction amount must be negative");
+            System.exit(1);
+        }
+        if (category == Category.CREDITS && transferAmount <= 0) {
+            System.err.println("Incoming transaction amount must be positive");
+            System.exit(1);
+        }
+        if (category == Category.DEBITS && sender.getBalance() + transferAmount < 0) {
+            System.err.println("Insufficient funds:\ntry " + sender.getBalance() + " USD");
+            System.exit(1);
+        }
+
         setTransferAmount(transferAmount);
         setSender(sender);
         setRecipient(recipient);
-        this.identifier = UUID.randomUUID();
         setCategory(category);
 
-
-        System.out.println("---------------------------------------------------------------");
-        System.out.println("Transaction N :" + getIdentifier());
-        System.out.println(" From User {"+ getSender().getName() +"} with ID : "+ getSender().getIdentifier());
-        System.out.println(" To User {"+ getRecipient().getName() +"} with ID : "+ getRecipient().getIdentifier());
-        System.out.println("of amount "+ getTransferAmount() + " USD as a category : " + getCategory());
-        System.out.println("---------------------------------------------------------------");
+        if (category == Category.DEBITS) {
+            sender.setBalance(sender.getBalance() + transferAmount);
+            recipient.setBalance(recipient.getBalance() - transferAmount);
+        } else {
+            sender.setBalance(sender.getBalance() + transferAmount);
+            recipient.setBalance(recipient.getBalance() - transferAmount);
+        }
     }
 
     private void setRecipient(User recipient)
     {
+        if (recipient == null) {
+            System.err.println("Recipient is null");
+            System.exit(1);
+        }
         this.recipient = recipient;
     }
-    private void setSender(User sender) throws Exception {
-        if(sender.getBalance() < transferAmount)
-            throw new Exception("Not Enough money to send pleas try " + sender.getBalance() + " USD");
+    private void setSender(User sender) {
+        if (sender == null) {
+            System.err.println("Sender is null");
+            System.exit(1);
+        }
+        if (transferAmount == null) {
+            System.err.println("Please Enter A non null amount");
+            System.exit(1);
+        }
         this.sender = sender;
     }
     private void setCategory(Category category){
+        if (category == null) {
+            System.err.println("Category is null");
+            System.exit(1);
+        }
         this.category = category;
     }
-    private void setTransferAmount(Long transferAmount) throws Exception {
-        if(transferAmount <= 0)
-            throw new Exception("Pleas Enter A positive non null amount");
+    private void setTransferAmount(Long transferAmount) {
+        if (transferAmount == null) {
+            System.err.println("Please Enter A non null amount");
+            System.exit(1);
+        }
         this.transferAmount = transferAmount;
     }
 
@@ -68,4 +110,5 @@ public class Transaction {
     public Category getCategory() {
         return this.category;
     }
+
 }

@@ -1,50 +1,45 @@
 package module01.ex00;
 
-import java.util.UUID;
-
 public class User {
-    private final UUID identifier;
+    private final Integer identifier;
     private String name;
     private Long balance;
 
 
-    public User(String name, Long balance){
-        this.identifier = UUID.randomUUID();
+    public User(Integer identifier, String name, Long balance) {
+        this.identifier = identifier;
         setName(name);
         setBalance(balance);
     }
+
     //getters
     public String getName(){
         return this.name;
     }
-    public UUID getIdentifier(){
+
+    public Integer getIdentifier(){
         return this.identifier;
     }
+
     public Long getBalance(){
         return this.balance;
     }
+
     //setters
-    void setBalance(Long balance){
+    public void setBalance(Long balance){
+        if (balance == null || balance < 0) {
+            System.err.println("Balance must be a non-null, non-negative value");
+            System.exit(1);
+        }
         this.balance = balance;
     }
-    void setName(String name){
+
+    public void setName(String name){
+        if (name == null || name.trim().isEmpty()) {
+            System.err.println("Name cannot be null or empty");
+            System.exit(1);
+        }
         this.name = name;
     }
 
-    public void makeTransaction(User recipient, Long amount, Transaction.Category category ){
-        try{
-            if (recipient == this)
-                throw new Exception("Not valid transaction: you can not transfer to your self");
-            new Transaction(this, recipient, amount, category);
-            this.setBalance(this.balance - amount);
-            recipient.setBalance(recipient.balance + amount);
-        } catch (Exception e) {
-            System.out.println("Error : " + e.getMessage());
-        }
-    }
-
-    @Override
-    public String toString(){
-        return "User name : " + getName() + " Identifier : {" + getIdentifier() + "} with balance : " + getBalance() +"USD";
-    }
 }

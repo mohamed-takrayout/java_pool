@@ -1,77 +1,48 @@
 package module01.ex02;
 
 public class UsersArrayList implements UsersList {
-    User[] users;
-    private int countUsers;
+    private User[] users;
+    private int size;
 
-
-    public UsersArrayList(){
+    public UsersArrayList() {
         this.users = new User[10];
-        this.countUsers = 0;
-    }
-    /**
-     * @param name
-     * @param balance
-     */
-    @Override
-    public void addUser(String name, int balance) {
-        if (users.length <= getUsersNumber()){
-            User[] tmpUsersArray = new User[users.length + (users.length / 2)];
-            System.arraycopy(users, 0, tmpUsersArray, 0, getUsersNumber());
-            users = tmpUsersArray;
-        }
-        users[getUsersNumber()] = new User(name, balance);
-        setCountUsers(getCountUsers() + 1);
+        this.size = 0;
     }
 
-    /**
-     * @param id
-     * @return User by its identifier
-     */
+    @Override
+    public void addUser(User user) {
+        if (user == null) {
+            throw new IllegalArgumentException("User cannot be null");
+        }
+        if (size == users.length) {
+            User[] newUsers = new User[size + size / 2];
+            System.arraycopy(users, 0, newUsers, 0, size);
+            users = newUsers;
+        }
+        users[size] = user;
+        size++;
+    }
+
     @Override
     public User getUserById(int id) {
-        if(id > getUsersNumber())
-            throw new UserNotFoundException("you are trying to get non exist user with ID : " + id);
-        for(User user : users)
-        {
-            if (user == null)
-                break ;
-            if(user.getIdentifier() == id)
-                return user;
+        for (int i = 0; i < size; i++) {
+            if (users[i].getIdentifier() == id) {
+                return users[i];
+            }
         }
-        throw new UserNotFoundException("Hmmm!!! the id you entered seems not exist in the users list even if its id in the range of users!!!!");
+        throw new UserNotFoundException("User with ID " + id + " not found");
     }
 
-    /**
-     * @param index 
-     * @return
-     */
     @Override
     public User getUserByIndex(int index) {
-        if (index >= getUsersNumber())
-            throw new UserNotFoundException("You are trying to access non existed User with Index : " + index);
+        if (index < 0 || index >= size) {
+            throw new UserNotFoundException("Index " + index + " is out of bounds");
+        }
         return users[index];
     }
 
     @Override
-    public int getUsersNumber(){
-        return getCountUsers();
-    }
-
-    public int capacity(){
-        return users.length;
-    }
-
-    /**
-    * getters
-    * */
-    private int getCountUsers(){
-        return countUsers;
-    }
-    /**
-    * setters
-    * */
-    private void setCountUsers(int countUsers){
-        this.countUsers = countUsers;
+    public int getUsersCount() {
+        return size;
     }
 }

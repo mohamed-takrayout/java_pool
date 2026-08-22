@@ -1,126 +1,78 @@
 package module01.ex04;
 
-import org.jetbrains.annotations.Nullable;
-
 import java.util.UUID;
 
 public class TransactionsLinkedList implements TransactionsList {
-
-    private Transaction begin;
-    private Transaction end;
+    private Node head;
     private int size;
 
+    private static class Node {
+        Transaction transaction;
+        Node next;
+
+        Node(Transaction transaction) {
+            this.transaction = transaction;
+            this.next = null;
+        }
+    }
+
     public TransactionsLinkedList() {
-        this.begin = null;
-        this.end = null;
+        this.head = null;
         this.size = 0;
     }
-    /**
-     * @param tr
-     */
+
     @Override
-    public void addTransaction(Transaction tr) {
-        if (getEnd() == null)
-        {
-            setBegin(tr);
-            setEnd(tr);
+    public void addTransaction(Transaction transaction) {
+        if (transaction == null) {
+            throw new IllegalArgumentException("Transaction cannot be null");
         }
-        else{
-            tr.previous = this.getEnd();
-            getEnd().next = tr;
-            this.setEnd(tr);
+        Node newNode = new Node(transaction);
+        if (head == null) {
+            head = newNode;
+        } else {
+            Node current = head;
+            while (current.next != null) {
+                current = current.next;
+            }
+            current.next = newNode;
         }
         size++;
     }
 
-    /**
-     * @param id
-     */
     @Override
-    public void removeTransaction(UUID id) {
-        Transaction tmp = this.getBegin();
-        while (tmp != null){
-            if (tmp.getData().getIdentifier().equals(id))
-            {
-                if (tmp == getEnd() && tmp == getBegin()){
-                    setBegin(null);
-                    setEnd(null);
-                }
-                else if (tmp == getEnd())
-                {
-                    setEnd(tmp.previous);
-                    getEnd().next = null;
-                }
-                else if (tmp == getBegin()){
-                    setBegin(tmp.next);
-                    getBegin().previous = null;
-                }
-                else{
-                    tmp.previous.next = tmp.next;
-                    tmp.next.previous = tmp.previous;
-                }
-                tmp.next = null;
-                tmp.previous = null;
-                System.out.println("You are deleting the transaction : {{{{{{{");
-                tmp.getData().printTransaction();
-                System.out.println("}}}}}}}}");
+    public void removeTransactionById(UUID id) {
+        if (id == null) {
+            throw new IllegalArgumentException("ID cannot be null");
+        }
+        if (head == null) {
+            throw new TransactionNotFoundException("Transaction with ID " + id + " not found");
+        }
+        if (head.transaction.getIdentifier().equals(id)) {
+            head = head.next;
+            size--;
+            return;
+        }
+        Node current = head;
+        while (current.next != null) {
+            if (current.next.transaction.getIdentifier().equals(id)) {
+                current.next = current.next.next;
                 size--;
-                break;
+                return;
             }
-            tmp = tmp.next;
+            current = current.next;
         }
-        if (tmp == null){
-            throw new TransactionNotFoundException("Error there is no transaction with the id ["+id+"]");
-        }
+        throw new TransactionNotFoundException("Transaction with ID " + id + " not found");
     }
 
-    /**
-     * @return an array of transactions converted from linked list
-     */
     @Override
     public Transaction[] toArray() {
-        Transaction[] trs = new Transaction[size];
-        Transaction tmp = this.getBegin();
-        int i = 0;
-        while (tmp != null)
-        {
-            trs[i++] = tmp.getData();
-            tmp = tmp.next;
+        Transaction[] array = new Transaction[size];
+        Node current = head;
+        int index = 0;
+        while (current != null) {
+            array[index++] = current.transaction;
+            current = current.next;
         }
-        return trs;
-    }
-
-    /**
-     * @param transactionId  :  the id of the transaction to look for
-     * @return return the object of the transaction if founded else return null
-     */
-    @Nullable
-    public Transaction find(UUID transactionId){
-        Transaction tmp = this.getBegin();
-        while (tmp != null){
-            if (tmp.getIdentifier() == transactionId)
-                break;
-            tmp = tmp.next;
-        }
-        return tmp;
-    }
-
-    /**
-     * getters
-     * */
-    public Transaction getEnd() {
-        return this.end;
-    }
-    public Transaction getBegin(){
-        return this.begin;
-    }
-    /**
-     * setters
-     */
-    private void setBegin(Transaction begin){
-        this.begin = begin;
-    }
-    private void setEnd(Transaction end){
-        this.end = end;
+        return array;
     }
 }
