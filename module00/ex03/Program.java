@@ -1,13 +1,13 @@
 class Program {
-    long gradesStorage = 0;
-    private long pow(long nbr, int power) {
+    static long gradesStorage = 0;
+    private static long pow(long nbr, int power) {
         long result = 1;
         for (int i = 1; i <= power; i++) {
             result = result * nbr;
         }
         return result;
     }
-    private void printGraph(long storage) {
+    private static void printGraph(long storage) {
         int weekNumber = 1;
         while (storage > 0) {
             System.out.print("Week "+ weekNumber+ " ");
@@ -19,7 +19,7 @@ class Program {
             weekNumber++;
         }
     }
-    void main() {
+    public static void main() {
         int minGrade = 10;
         int grade;
         int weekNumber;
@@ -27,7 +27,6 @@ class Program {
         java.util.Scanner scanner = new java.util.Scanner(System.in);
         int countingWeeks = 0;
         for (countingWeeks = 0; countingWeeks < 18; countingWeeks++) {
-            System.out.print("-> ");
             weekString = scanner.next();
             if (weekString.equals("42")){
                 scanner.close();
@@ -35,15 +34,14 @@ class Program {
             }
             weekNumber = scanner.nextInt();
             if (!weekString.equals("Week") || weekNumber != countingWeeks + 1){
-                System.err.println("IllegalArgument : order of weeks not respected weekNumber : "+ weekNumber);
+                System.err.println("IllegalArgument");
                 scanner.close();
                 System.exit(-1);
             }
-            System.out.print("-> ");
             for (int j = 0; j < 5; j++) {
                 grade = scanner.nextInt();
                 if (grade > 9 || grade < 1) {
-                    System.err.print("IllegalArgument : grades should be from 1 to 9");
+                    System.err.print("IllegalArgument");
                     scanner.close();
                     System.exit(-1);
                 }

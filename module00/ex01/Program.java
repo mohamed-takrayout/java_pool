@@ -4,7 +4,6 @@ public class Program {
         int nbr;
         int i = 2;
 
-        System.out.print("-> ");
         nbr = scanner.nextInt();
         scanner.close();
         if (nbr <= 1) {

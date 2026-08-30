@@ -28,7 +28,6 @@ public class Program {
         int coffeCount = 0;
 
         do {
-            System.out.print("-> ");
             query = scanner.nextInt();
             if (query <= 1) {
                 continue;
