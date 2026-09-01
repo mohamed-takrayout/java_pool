@@ -1,4 +1,4 @@
-package module01.ex02;
+package ex02;
 
 public class UsersArrayList implements UsersList {
     private User[] users;
@@ -9,40 +9,41 @@ public class UsersArrayList implements UsersList {
         this.size = 0;
     }
 
-    @Override
-    public void addUser(User user) {
+    public void add(User user) {
         if (user == null) {
-            throw new IllegalArgumentException("User cannot be null");
+            System.err.println("Invalid User: User cannot be null");
+            return;
         }
         if (size == users.length) {
             User[] newUsers = new User[size + size / 2];
-            System.arraycopy(users, 0, newUsers, 0, size);
+            for (User u : users) {
+                if (u != null) {
+                    newUsers[u.getId() - 1] = u;
+                }
+            }
             users = newUsers;
         }
         users[size] = user;
         size++;
     }
 
-    @Override
-    public User getUserById(int id) {
+    public User getById(int id) throws UserNotFoundException {
         for (int i = 0; i < size; i++) {
-            if (users[i].getIdentifier() == id) {
+            if (users[i] != null && users[i].getId() == id) {
                 return users[i];
             }
         }
         throw new UserNotFoundException("User with ID " + id + " not found");
     }
 
-    @Override
-    public User getUserByIndex(int index) {
+    public User getByIndex(int index) throws UserNotFoundException {
         if (index < 0 || index >= size) {
             throw new UserNotFoundException("Index " + index + " is out of bounds");
         }
         return users[index];
     }
 
-    @Override
-    public int getUsersCount() {
+    public int getSize() {
         return size;
     }
 }

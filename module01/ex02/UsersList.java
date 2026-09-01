@@ -1,8 +1,8 @@
-package module01.ex02;
+package ex02;
 
 public interface UsersList {
-    void addUser(User user);
-    User getUserById(int id);
-    User getUserByIndex(int index);
-    int getUsersCount();
+    void add(User user);
+    User getById(int id) throws UserNotFoundException;
+    User getByIndex(int index) throws UserNotFoundException;
+    int getSize();
 }

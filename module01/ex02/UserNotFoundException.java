@@ -1,7 +1,7 @@
-package module01.ex02;
+package ex02;
 
 public class UserNotFoundException extends RuntimeException {
     public UserNotFoundException(String message) {
-        super(message);
+        super("UserNotFoundException: " + message);
     }
 }
