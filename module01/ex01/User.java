@@ -1,40 +1,45 @@
-package module01.ex01;
+package ex01;
 
 public class User {
-    private final int identifier;
+    private final int id;
     private String name;
-    private int balance;
+    private Long balance;
 
-    public User(String name, int balance) {
-        this.setBalance(balance);
-        this.setName(name);
-        this.identifier = UserIdsGenerator.getInstance().generateId();
+    public User(String name, Long balance) {
+        this.id = UserIdsGenerator.getInstance().generateId();
+        setBalance(balance);
+        setName(name);
     }
 
-
-    /*Setters*/
-    private void setBalance(int balance) {
+    public void setBalance(Long balance){
+        if (balance == null || balance < 0) {
+            System.err.println("Balance must be a non-null, non-negative value");
+            System.exit(-1);
+        }
         this.balance = balance;
     }
 
-    private void setName(String name) {
+    public void setName(String name){
+        if (name == null || name.trim().isEmpty()) {
+            System.err.println("Name cannot be null or empty");
+            System.exit(-1);
+        }
         this.name = name;
     }
 
-    /*Getters*/
-    public int getIdentifier() {
-        return identifier;
+    public int getId() {
+        return id;
     }
+
     public String getName() {
         return name;
     }
 
-    public int getBalance() {
+    public Long getBalance() {
         return balance;
     }
 
-    @Override
     public String toString(){
-        return "Name: "+ getName() + " ID : " + getIdentifier() + " Balance : " + getBalance();
+        return "Name: "+ getName() + " ID : " + getId() + " Balance : " + getBalance();
     }
 }

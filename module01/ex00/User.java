@@ -1,10 +1,9 @@
-package module01.ex00;
+package ex00;
 
 public class User {
     private final Integer identifier;
     private String name;
     private Long balance;
-
 
     public User(Integer identifier, String name, Long balance) {
         this.identifier = identifier;
@@ -12,7 +11,6 @@ public class User {
         setBalance(balance);
     }
 
-    //getters
     public String getName(){
         return this.name;
     }
@@ -25,11 +23,10 @@ public class User {
         return this.balance;
     }
 
-    //setters
     public void setBalance(Long balance){
         if (balance == null || balance < 0) {
             System.err.println("Balance must be a non-null, non-negative value");
-            System.exit(1);
+            System.exit(-1);
         }
         this.balance = balance;
     }
@@ -37,9 +34,8 @@ public class User {
     public void setName(String name){
         if (name == null || name.trim().isEmpty()) {
             System.err.println("Name cannot be null or empty");
-            System.exit(1);
+            System.exit(-1);
         }
         this.name = name;
     }
-
 }

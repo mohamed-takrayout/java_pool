@@ -1,11 +1,11 @@
-package module01.ex01;
+package ex01;
 
 public class Program {
     public static void main(String[] args) {
-        User user1 = new User("Alice", 100);
-        User user2 = new User("Bob", 200);
-        User user3 = new User("Charlie", 300);
-        User user4 = new User("Diana", 400);
+        User user1 = new User("A", 100L);
+        User user2 = new User("B", 200L);
+        User user3 = new User("C", 300L);
+        User user4 = new User("D", 400L);
 
         System.out.println(user1);
         System.out.println(user2);

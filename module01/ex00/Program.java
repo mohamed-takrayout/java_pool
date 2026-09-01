@@ -1,4 +1,4 @@
-package module01.ex00;
+package ex00;
 
 public class Program {
     private static void printUser(User user) {

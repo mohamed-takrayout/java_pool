@@ -1,4 +1,4 @@
-package module01.ex01;
+package ex01;
 
 public final class UserIdsGenerator {
     private static UserIdsGenerator instance;
@@ -6,11 +6,9 @@ public final class UserIdsGenerator {
 
     private UserIdsGenerator() {}
 
-    public static UserIdsGenerator getInstance() {
-        synchronized (UserIdsGenerator.class) {
-            if (instance == null) {
-                instance = new UserIdsGenerator();
-            }
+    public static synchronized  UserIdsGenerator getInstance() {
+        if (instance == null) {
+            instance = new UserIdsGenerator();
         }
         return instance;
     }

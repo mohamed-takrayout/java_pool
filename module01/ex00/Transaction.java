@@ -1,4 +1,4 @@
-package module01.ex00;
+package ex00;
 import java.util.UUID;
 
 public class Transaction {
@@ -19,31 +19,31 @@ public class Transaction {
 
         if (sender == null) {
             System.err.println("Sender is null");
-            System.exit(1);
+            System.exit(-1);
         }
         if (recipient == null) {
             System.err.println("Recipient is null");
-            System.exit(1);
+            System.exit(-1);
         }
         if (transferAmount == null) {
             System.err.println("Please Enter A non null amount");
-            System.exit(1);
+            System.exit(-1);
         }
         if (category == null) {
             System.err.println("Category is null");
-            System.exit(1);
+            System.exit(-1);
         }
         if (category == Category.DEBITS && transferAmount >= 0) {
             System.err.println("Outgoing transaction amount must be negative");
-            System.exit(1);
+            System.exit(-1);
         }
         if (category == Category.CREDITS && transferAmount <= 0) {
             System.err.println("Incoming transaction amount must be positive");
-            System.exit(1);
+            System.exit(-1);
         }
         if (category == Category.DEBITS && sender.getBalance() + transferAmount < 0) {
             System.err.println("Insufficient funds:\ntry " + sender.getBalance() + " USD");
-            System.exit(1);
+            System.exit(-1);
         }
 
         setTransferAmount(transferAmount);
@@ -64,32 +64,32 @@ public class Transaction {
     {
         if (recipient == null) {
             System.err.println("Recipient is null");
-            System.exit(1);
+            System.exit(-1);
         }
         this.recipient = recipient;
     }
     private void setSender(User sender) {
         if (sender == null) {
             System.err.println("Sender is null");
-            System.exit(1);
+            System.exit(-1);
         }
         if (transferAmount == null) {
             System.err.println("Please Enter A non null amount");
-            System.exit(1);
+            System.exit(-1);
         }
         this.sender = sender;
     }
     private void setCategory(Category category){
         if (category == null) {
             System.err.println("Category is null");
-            System.exit(1);
+            System.exit(-1);
         }
         this.category = category;
     }
     private void setTransferAmount(Long transferAmount) {
         if (transferAmount == null) {
             System.err.println("Please Enter A non null amount");
-            System.exit(1);
+            System.exit(-1);
         }
         this.transferAmount = transferAmount;
     }
