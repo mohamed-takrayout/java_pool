@@ -3,9 +3,9 @@ package ex00;
 public class User {
     private final Integer identifier;
     private String name;
-    private Long balance;
+    private Integer balance;
 
-    public User(Integer identifier, String name, Long balance) {
+    public User(Integer identifier, String name, Integer balance) {
         this.identifier = identifier;
         setName(name);
         setBalance(balance);
@@ -19,11 +19,11 @@ public class User {
         return this.identifier;
     }
 
-    public Long getBalance(){
+    public Integer getBalance(){
         return this.balance;
     }
 
-    public void setBalance(Long balance){
+    public void setBalance(Integer balance){
         if (balance == null || balance < 0) {
             System.err.println("Balance must be a non-null, non-negative value");
             System.exit(-1);

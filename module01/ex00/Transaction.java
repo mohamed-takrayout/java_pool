@@ -12,9 +12,9 @@ public class Transaction {
     private User recipient;
     private User sender;
     private Category category;
-    private Long transferAmount;
+    private Integer transferAmount;
 
-    public Transaction(User sender, User recipient, Long transferAmount, Category category) {
+    public Transaction(User sender, User recipient, Integer transferAmount, Category category) {
         this.identifier = UUID.randomUUID();
 
         if (sender == null) {
@@ -86,7 +86,7 @@ public class Transaction {
         }
         this.category = category;
     }
-    private void setTransferAmount(Long transferAmount) {
+    private void setTransferAmount(Integer transferAmount) {
         if (transferAmount == null) {
             System.err.println("Please Enter A non null amount");
             System.exit(-1);
@@ -97,7 +97,7 @@ public class Transaction {
     public UUID getIdentifier() {
         return this.identifier;
     }
-    public Long getTransferAmount(){
+    public Integer getTransferAmount(){
         return this.transferAmount;
     }
     public User getSender() {

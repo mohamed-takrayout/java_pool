@@ -14,15 +14,15 @@ public class Program {
                 "} Recipient: {" + transaction.getRecipient().getName() + "}");
     }
     public static void main(String[] args) {
-        User alva = new User(1, "alva", 7777L);
-        User negredo = new User(2, "negredo", 1L);
+        User alva = new User(1, "alva", 7777);
+        User negredo = new User(2, "negredo", 1);
 
         System.out.println("Initial users:");
         printUser(alva);
         printUser(negredo);
 
-        Transaction outgoing = new Transaction(alva, negredo, -1000L, Transaction.Category.DEBITS);
-        Transaction incoming = new Transaction(negredo, alva, 500L, Transaction.Category.CREDITS);
+        Transaction outgoing = new Transaction(alva, negredo, -1000, Transaction.Category.DEBITS);
+        Transaction incoming = new Transaction(negredo, alva, 500, Transaction.Category.CREDITS);
 
         System.out.println("After transactions:");
         printTransaction(outgoing);
