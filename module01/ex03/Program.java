@@ -1,38 +1,62 @@
-package module01.ex03;
+package ex03;
 
 import java.util.UUID;
 
 public class Program {
     public static void main(String[] args) {
-        User alice = new User("Alice", 1000);
-        User bob = new User("Bob", 500);
+        User a = new User("A", 1000);
+        User b = new User("B", 500);
+        System.out.println("------------------------------------------------------");
+        System.out.println(a);
+        System.out.println(b);
+        System.out.println("------------------------------------------------------");
 
-        Transaction tx1 = new Transaction(alice, bob, 100);
-        Transaction tx2 = new Transaction(alice, bob, 50);
+        Transaction tx1 = new Transaction(a, b, -100, Transaction.Category.DEBITS);
+        Transaction tx2 = new Transaction(a, b, 50, Transaction.Category.CREDITS);
 
-        alice.getTransactions().addTransaction(tx1);
-        bob.getTransactions().addTransaction(tx1);
+        a.getTransactions().addTransaction(tx1);
+        b.getTransactions().addTransaction(tx1);
 
-        alice.getTransactions().addTransaction(tx2);
-        bob.getTransactions().addTransaction(tx2);
+        a.getTransactions().addTransaction(tx2);
+        b.getTransactions().addTransaction(tx2);
+        System.out.println("------------------------------------------------------");
 
-        System.out.println("Alice's transactions count: " + alice.getTransactions().toArray().length);
-        System.out.println("Bob's transactions count: " + bob.getTransactions().toArray().length);
-        System.out.println();
+        System.out.println("A's transactions count: " + a.getTransactions().toArray().length);
+        System.out.println("B's transactions count: " + b.getTransactions().toArray().length);
+        System.out.println("------------------------------------------------------");
 
-        System.out.println("Alice's transactions:");
-        for (Transaction tx : alice.getTransactions().toArray()) {
-            System.out.println("  ID: " + tx.getIdentifier() + ", Amount: " + tx.getTransferAmount());
+        System.out.println("A's transactions:");
+        for (Transaction tx : a.getTransactions().toArray()) {
+            System.out.println(tx);
         }
-        System.out.println();
-
-        System.out.println("Remove Alice's first transaction:");
+        System.out.println("------------------------------------------------------");
+        System.out.println("B's transactions:");
+        for (Transaction tx : b.getTransactions().toArray()) {
+            System.out.println(tx);
+        }
+        System.out.println("------------------------------------------------------");
         UUID idToRemove = tx1.getIdentifier();
-        alice.getTransactions().removeTransactionById(idToRemove);
-
-        System.out.println("Alice's transactions after removal: " + alice.getTransactions().toArray().length);
-        for (Transaction tx : alice.getTransactions().toArray()) {
-            System.out.println("  ID: " + tx.getIdentifier() + ", Amount: " + tx.getTransferAmount());
+        System.out.println("Remove A's first transaction that has ID: " + idToRemove);
+        a.getTransactions().removeTransactionById(idToRemove);
+        System.out.println("------------------------------------------------------");
+        try {
+            System.out.println("Again, Remove A's first transaction that has ID: " + idToRemove);
+            a.getTransactions().removeTransactionById(idToRemove);
+        } catch (TransactionNotFoundException e) {
+            System.out.println(e.getMessage());
         }
+        System.out.println("------------------------------------------------------");
+        System.out.println("A's transactions after removal: " + a.getTransactions().toArray().length);
+        for (Transaction tx : a.getTransactions().toArray()) {
+            System.out.println(tx);
+        }
+        System.out.println("------------------------------------------------------");
+        System.out.println("B's transactions after A's removal: " + b.getTransactions().toArray().length);
+        for (Transaction tx : b.getTransactions().toArray()) {
+            System.out.println(tx);
+        }
+        System.out.println("------------------------------------------------------");
+        System.out.println(a);
+        System.out.println(b);
     }
 }

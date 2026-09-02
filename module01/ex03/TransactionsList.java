@@ -1,9 +1,9 @@
-package module01.ex03;
+package ex03;
 
 import java.util.UUID;
 
 public interface TransactionsList {
     void addTransaction(Transaction transaction);
-    void removeTransactionById(UUID id);
+    void removeTransactionById(UUID id) throws TransactionNotFoundException;
     Transaction[] toArray();
 }

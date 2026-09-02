@@ -1,19 +1,20 @@
-package module01.ex03;
+package ex03;
 
 public final class UserIdsGenerator {
-    private static UserIdsGenerator instance = null;
-    private Integer id = 1;
-    private UserIdsGenerator(){}
-    public static UserIdsGenerator getInstance(){
-            if (instance == null)
-            {
-                synchronized(UserIdsGenerator.class){
-                    instance = new UserIdsGenerator();
-                }
-            }
-            return instance;
+    private static UserIdsGenerator instance;
+    private int lastGeneratedId = 0;
+
+    private UserIdsGenerator() {
     }
-    public Integer generateId(){
-        return id++;
+
+    public static synchronized UserIdsGenerator getInstance() {
+        if (instance == null) {
+            instance = new UserIdsGenerator();
+        }
+        return instance;
+    }
+
+    public int generateId() {
+        return ++lastGeneratedId;
     }
 }
