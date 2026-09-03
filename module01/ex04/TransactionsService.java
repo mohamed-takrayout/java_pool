@@ -9,30 +9,30 @@ public class TransactionsService {
         this.usersList = new UsersArrayList();
     }
 
-    public User addUser(String name, int balance) {
+    public User addUser(String name, Integer balance) {
         if (name == null || name.trim().isEmpty()) {
             System.err.println("Illegal argument: Name cannot be null or empty");
-            System.exit(-1);
+            return null;
         }
-        if (balance < 0) {
-            System.err.println("Illegal argument: Balance cannot be negative");
-            System.exit(-1);
+        if (balance == null || balance < 0) {
+            System.err.println("Illegal argument: Balance cannot be null or negative");
+            return null;
         }
         User userToAdd = new User(name, balance);
         usersList.add(userToAdd);
         return userToAdd;
     }
 
-    public int getUserBalance(int userId) throws UserNotFoundException {
+    public Integer getUserBalance(int userId) throws UserNotFoundException {
         User user = usersList.getById(userId);
         return user.getBalance();
     }
 
-    public void performTransfer(int senderId, int recipientId, int amount)
+    public void performTransfer(int senderId, int recipientId, Integer amount)
             throws IllegalTransactionException, UserNotFoundException {
-        if (amount <= 0) {
+        if (amount == null || amount <= 0) {
             System.err.println("Illegal argument: Transfer amount must be positive");
-            System.exit(-1);
+            return;
         }
         User sender = usersList.getById(senderId);
         User recipient = usersList.getById(recipientId);
@@ -69,9 +69,9 @@ public class TransactionsService {
             }
         }
         Transaction[] allTransactionsArray = allTransactions.toArray();
-        for (Transaction tr0: allTransactionsArray) {
+        for (Transaction tr0 : allTransactionsArray) {
             int count = 0;
-            for (Transaction tr: allTransactionsArray) {
+            for (Transaction tr : allTransactionsArray) {
                 if (tr0.getIdentifier().equals(tr.getIdentifier())) {
                     count++;
                 }

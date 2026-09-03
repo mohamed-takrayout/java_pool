@@ -3,10 +3,10 @@ package ex04;
 public class User {
     private final int id;
     private String name;
-    private int balance;
+    private Integer balance;
     private final TransactionsList transactions;
 
-    public User(String name, int balance) {
+    public User(String name, Integer balance) {
         this.id = UserIdsGenerator.getInstance().generateId();
         setName(name);
         setBalance(balance);
@@ -21,7 +21,7 @@ public class User {
         return name;
     }
 
-    public int getBalance() {
+    public Integer getBalance() {
         return balance;
     }
 
@@ -29,18 +29,18 @@ public class User {
         return transactions;
     }
 
-    public final void setBalance(int balance) {
-        if (balance < 0) {
-            System.err.println("Illegal Balance: Balance cannot be negative");
-            System.exit(-1);
+    public final void setBalance(Integer balance) {
+        if (balance == null || balance < 0) {
+            System.err.println("Illegal Argument: Balance cannot be negative");
+            return;
         }
         this.balance = balance;
     }
 
     public final void setName(String name) {
         if (name == null || name.trim().isEmpty()) {
-            System.err.println("Illegal Name: Name cannot be null or empty");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Name cannot be null or empty");
+            return;
         }
         this.name = name;
     }
