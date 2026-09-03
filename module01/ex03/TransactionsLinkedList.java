@@ -21,7 +21,6 @@ public class TransactionsLinkedList implements TransactionsList {
         this.size = 0;
     }
 
-    
     public void addTransaction(Transaction transaction) {
         if (transaction == null) {
             System.err.println("Illegal Argument: Transaction cannot be null");
@@ -37,7 +36,6 @@ public class TransactionsLinkedList implements TransactionsList {
         size++;
     }
 
-    
     public void removeTransactionById(UUID id) throws TransactionNotFoundException {
         if (id == null) {
             System.err.println("Illegal Argument: ID cannot be null");

@@ -29,15 +29,15 @@ public class User {
         return transactions;
     }
 
-    public void setBalance(Integer balance) {
-        if (balance == null || balance < 0) {
-            System.err.println("Illegal Balance: Balance must be a non-null, non-negative value");
+    public final void setBalance(int balance) {
+        if (balance < 0) {
+            System.err.println("Illegal Balance: Balance cannot be negative");
             System.exit(-1);
         }
         this.balance = balance;
     }
 
-    public void setName(String name) {
+    public final void setName(String name) {
         if (name == null || name.trim().isEmpty()) {
             System.err.println("Illegal Name: Name cannot be null or empty");
             System.exit(-1);
