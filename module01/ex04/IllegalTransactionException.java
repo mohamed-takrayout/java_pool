@@ -1,11 +1,7 @@
-package module01.ex04;
+package ex04;
 
 public class IllegalTransactionException extends RuntimeException {
     public IllegalTransactionException(String message) {
-        super(message);
-    }
-
-    public IllegalTransactionException(String message, Throwable cause) {
-        super(message, cause);
+        super("IllegalTransactionException: " + message);
     }
 }

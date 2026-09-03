@@ -1,20 +1,20 @@
-package module01.ex04;
+package ex04;
 
 public class User {
-    private int identifier;
+    private final int id;
     private String name;
     private int balance;
-    private TransactionsList transactions;
+    private final TransactionsList transactions;
 
     public User(String name, int balance) {
-        this.identifier = UserIdsGenerator.getInstance().generateId();
-        this.name = name;
-        this.balance = balance;
+        this.id = UserIdsGenerator.getInstance().generateId();
+        setName(name);
+        setBalance(balance);
         this.transactions = new TransactionsLinkedList();
     }
 
-    public int getIdentifier() {
-        return identifier;
+    public int getId() {
+        return id;
     }
 
     public String getName() {
@@ -25,20 +25,27 @@ public class User {
         return balance;
     }
 
-    public void setBalance(int balance) {
-        this.balance = balance;
-    }
-
     public TransactionsList getTransactions() {
         return transactions;
     }
 
-    @Override
+    public final void setBalance(int balance) {
+        if (balance < 0) {
+            System.err.println("Illegal Balance: Balance cannot be negative");
+            System.exit(-1);
+        }
+        this.balance = balance;
+    }
+
+    public final void setName(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            System.err.println("Illegal Name: Name cannot be null or empty");
+            System.exit(-1);
+        }
+        this.name = name;
+    }
+
     public String toString() {
-        return "User{" +
-                "id=" + identifier +
-                ", name='" + name + '\'' +
-                ", balance=" + balance +
-                '}';
+        return "Name: " + getName() + " ID : " + getId() + " Balance : " + getBalance();
     }
 }

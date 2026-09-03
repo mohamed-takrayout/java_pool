@@ -1,4 +1,4 @@
-package module01.ex04;
+package ex04;
 
 import java.util.UUID;
 
@@ -21,28 +21,25 @@ public class TransactionsLinkedList implements TransactionsList {
         this.size = 0;
     }
 
-    @Override
     public void addTransaction(Transaction transaction) {
         if (transaction == null) {
-            throw new IllegalArgumentException("Transaction cannot be null");
+            System.err.println("Illegal Argument: Transaction cannot be null");
+            System.exit(-1);
         }
         Node newNode = new Node(transaction);
         if (head == null) {
             head = newNode;
         } else {
-            Node current = head;
-            while (current.next != null) {
-                current = current.next;
-            }
-            current.next = newNode;
+            newNode.next = head;
+            head = newNode;
         }
         size++;
     }
 
-    @Override
-    public void removeTransactionById(UUID id) {
+    public void removeTransactionById(UUID id) throws TransactionNotFoundException {
         if (id == null) {
-            throw new IllegalArgumentException("ID cannot be null");
+            System.err.println("Illegal Argument: ID cannot be null");
+            System.exit(-1);
         }
         if (head == null) {
             throw new TransactionNotFoundException("Transaction with ID " + id + " not found");
@@ -64,7 +61,6 @@ public class TransactionsLinkedList implements TransactionsList {
         throw new TransactionNotFoundException("Transaction with ID " + id + " not found");
     }
 
-    @Override
     public Transaction[] toArray() {
         Transaction[] array = new Transaction[size];
         Node current = head;

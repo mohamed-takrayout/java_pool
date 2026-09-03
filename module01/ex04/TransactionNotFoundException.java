@@ -1,7 +1,7 @@
-package module01.ex04;
+package ex04;
 
-public class TransactionNotFoundException extends RuntimeException{
-    public TransactionNotFoundException(String message){
-        super(message);
+public class TransactionNotFoundException extends RuntimeException {
+    public TransactionNotFoundException(String message) {
+        super("TransactionNotFoundException: " + message);
     }
 }

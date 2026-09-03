@@ -1,7 +1,5 @@
-package module01.ex04;
+package ex04;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
 
 public class TransactionsService {
@@ -12,77 +10,74 @@ public class TransactionsService {
     }
 
     public User addUser(String name, int balance) {
-        if (name == null || name.isEmpty()) {
-            throw new IllegalArgumentException("Name cannot be null or empty");
+        if (name == null || name.trim().isEmpty()) {
+            System.err.println("Illegal argument: Name cannot be null or empty");
+            System.exit(-1);
         }
         if (balance < 0) {
-            throw new IllegalArgumentException("Balance cannot be negative");
+            System.err.println("Illegal argument: Balance cannot be negative");
+            System.exit(-1);
         }
-        usersList.addUser(name, balance);
-        return usersList.getUserByIndex(usersList.getUsersNumber() - 1);
+        User userToAdd = new User(name, balance);
+        usersList.add(userToAdd);
+        return userToAdd;
     }
 
-    public int getUserBalance(int userId) {
-        User user = usersList.getUserById(userId);
+    public int getUserBalance(int userId) throws UserNotFoundException {
+        User user = usersList.getById(userId);
         return user.getBalance();
     }
 
-    public void performTransfer(int senderId, int recipientId, int amount) {
+    public void performTransfer(int senderId, int recipientId, int amount)
+            throws IllegalTransactionException, UserNotFoundException {
         if (amount <= 0) {
-            throw new IllegalArgumentException("Transfer amount must be positive");
+            System.err.println("Illegal argument: Transfer amount must be positive");
+            System.exit(-1);
         }
-        User sender = usersList.getUserById(senderId);
-        User recipient = usersList.getUserById(recipientId);
-
+        User sender = usersList.getById(senderId);
+        User recipient = usersList.getById(recipientId);
         if (sender.getBalance() - amount < 0) {
             throw new IllegalTransactionException("Insufficient balance for transfer");
         }
-
-        // Create DEBIT transaction for sender
-        Transaction debit = new Transaction(sender, recipient, amount, Transaction.Category.DEBITS);
-        // Create CREDIT transaction for recipient
-        Transaction credit = new Transaction(sender, recipient, amount, Transaction.Category.CREDITS);
-
-        // Add to sender's list
+        Transaction debit = new Transaction(sender, recipient, amount * -1, Transaction.Category.DEBITS);
+        Transaction credit = new Transaction(debit);
+        credit.setCategory(Transaction.Category.CREDITS);
+        credit.setTransferAmount(amount);
         sender.getTransactions().addTransaction(debit);
-        // Add to recipient's list
         recipient.getTransactions().addTransaction(credit);
-
-        // Update balances
-        sender.setBalance(sender.getBalance() - amount);
-        recipient.setBalance(recipient.getBalance() + amount);
     }
 
-    public Transaction[] getTransactionsByUser(int userId) {
-        User user = usersList.getUserById(userId);
+    public Transaction[] getTransactionsByUser(int userId) throws UserNotFoundException {
+        User user = usersList.getById(userId);
         return user.getTransactions().toArray();
     }
 
-    public void removeTransactionById(int userId, UUID transactionId) {
-        User user = usersList.getUserById(userId);
+    public void removeTransactionById(int userId, UUID transactionId)
+            throws UserNotFoundException, TransactionNotFoundException {
+        User user = usersList.getById(userId);
         user.getTransactions().removeTransactionById(transactionId);
     }
 
     public Transaction[] getUnpairedTransactions() {
-        Map<UUID, Integer> transactionCount = new HashMap<>();
         TransactionsList unpairedList = new TransactionsLinkedList();
+        TransactionsList allTransactions = new TransactionsLinkedList();
 
-        // Count occurrences of each transaction UUID across all users
-        for (int i = 0; i < usersList.getUsersNumber(); i++) {
-            User user = usersList.getUserByIndex(i);
-            for (Transaction tx : user.getTransactions().toArray()) {
-                UUID id = tx.getIdentifier();
-                transactionCount.put(id, transactionCount.getOrDefault(id, 0) + 1);
+        for (int i = 0; i < usersList.getSize(); i++) {
+            User user = usersList.getByIndex(i);
+            for (Transaction tx : getTransactionsByUser(user.getId())) {
+                allTransactions.addTransaction(tx);
             }
         }
-
-        // Collect transactions that appear only once
-        for (int i = 0; i < usersList.getUsersNumber(); i++) {
-            User user = usersList.getUserByIndex(i);
-            for (Transaction tx : user.getTransactions().toArray()) {
-                if (transactionCount.get(tx.getIdentifier()) == 1) {
-                    unpairedList.addTransaction(tx);
+        Transaction[] allTransactionsArray = allTransactions.toArray();
+        for (Transaction tr0: allTransactionsArray) {
+            int count = 0;
+            for (Transaction tr: allTransactionsArray) {
+                if (tr0.getIdentifier().equals(tr.getIdentifier())) {
+                    count++;
                 }
+            }
+            if (count < 2) {
+                unpairedList.addTransaction(tr0);
             }
         }
 

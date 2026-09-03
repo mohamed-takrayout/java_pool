@@ -1,8 +1,11 @@
-package module01.ex04;
+package ex04;
 
 public interface UsersList {
-    void addUser(String name, int balance);
-    User getUserById(int id);
-    User getUserByIndex(int index);
-    int getUsersNumber();
+    void add(User user);
+
+    User getById(int id) throws UserNotFoundException;
+
+    User getByIndex(int index) throws UserNotFoundException;
+
+    int getSize();
 }

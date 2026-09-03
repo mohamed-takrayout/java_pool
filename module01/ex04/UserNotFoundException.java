@@ -1,7 +1,7 @@
-package module01.ex04;
+package ex04;
 
 public class UserNotFoundException extends RuntimeException {
     public UserNotFoundException(String message) {
-        super(message);
+        super("UserNotFoundException: " + message);
     }
 }
