@@ -24,7 +24,7 @@ public class TransactionsLinkedList implements TransactionsList {
     public void addTransaction(Transaction transaction) {
         if (transaction == null) {
             System.err.println("Illegal Argument: Transaction cannot be null");
-            System.exit(-1);
+            return;
         }
         Node newNode = new Node(transaction);
         if (head == null) {
@@ -39,7 +39,7 @@ public class TransactionsLinkedList implements TransactionsList {
     public void removeTransactionById(UUID id) throws TransactionNotFoundException {
         if (id == null) {
             System.err.println("Illegal Argument: ID cannot be null");
-            System.exit(-1);
+            return;
         }
         if (head == null) {
             throw new TransactionNotFoundException("Transaction with ID " + id + " not found");

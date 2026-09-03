@@ -39,13 +39,6 @@ public class Program {
         System.out.println("Remove A's first transaction that has ID: " + idToRemove);
         a.getTransactions().removeTransactionById(idToRemove);
         System.out.println("------------------------------------------------------");
-        try {
-            System.out.println("Again, Remove A's first transaction that has ID: " + idToRemove);
-            a.getTransactions().removeTransactionById(idToRemove);
-        } catch (TransactionNotFoundException e) {
-            System.out.println(e.getMessage());
-        }
-        System.out.println("------------------------------------------------------");
         System.out.println("A's transactions after removal: " + a.getTransactions().toArray().length);
         for (Transaction tx : a.getTransactions().toArray()) {
             System.out.println(tx);

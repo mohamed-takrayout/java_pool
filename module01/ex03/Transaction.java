@@ -20,31 +20,31 @@ public class Transaction {
 
         if (sender == null) {
             System.err.println("Illegal Argument: Sender is null");
-            System.exit(-1);
+            return;
         }
         if (recipient == null) {
             System.err.println("Illegal Argument: Recipient is null");
-            System.exit(-1);
+            return;
         }
         if (transferAmount == null) {
             System.err.println("Illegal Argument: Please Enter A non null amount");
-            System.exit(-1);
+            return;
         }
         if (category == null) {
             System.err.println("Illegal Argument: Category is null");
-            System.exit(-1);
+            return;
         }
         if (category == Category.DEBITS && transferAmount >= 0) {
             System.err.println("Illegal Argument: Outgoing transaction amount must be negative");
-            System.exit(-1);
+            return;
         }
         if (category == Category.CREDITS && transferAmount <= 0) {
             System.err.println("Illegal Argument: Incoming transaction amount must be positive");
-            System.exit(-1);
+            return;
         }
         if (category == Category.DEBITS && sender.getBalance() + transferAmount < 0) {
             System.err.println("Illegal Argument: Insufficient funds try " + sender.getBalance() + " USD");
-            System.exit(-1);
+            return;
         }
 
         setTransferAmount(transferAmount);
@@ -64,7 +64,7 @@ public class Transaction {
     private void setRecipient(User recipient) {
         if (recipient == null) {
             System.err.println("Illegal Argument: Recipient is null");
-            System.exit(-1);
+            return;
         }
         this.recipient = recipient;
     }
@@ -72,11 +72,11 @@ public class Transaction {
     private void setSender(User sender) {
         if (sender == null) {
             System.err.println("Illegal Argument: Sender is null");
-            System.exit(-1);
+            return;
         }
         if (transferAmount == null) {
             System.err.println("Illegal Argument: Please Enter A non null amount");
-            System.exit(-1);
+            return;
         }
         this.sender = sender;
     }
@@ -84,7 +84,7 @@ public class Transaction {
     private void setCategory(Category category) {
         if (category == null) {
             System.err.println("Illegal Argument: Category is null");
-            System.exit(-1);
+            return;
         }
         this.category = category;
     }
@@ -92,7 +92,7 @@ public class Transaction {
     private void setTransferAmount(Integer transferAmount) {
         if (transferAmount == null) {
             System.err.println("Illegal Argument: Please Enter A non null amount");
-            System.exit(-1);
+            return;
         }
         this.transferAmount = transferAmount;
     }
@@ -122,7 +122,7 @@ public class Transaction {
                 ", from=" + sender.getName() +
                 ", to=" + recipient.getName() +
                 ", amount=" + transferAmount +
-                ", category=" + category+
+                ", category=" + category +
                 "";
     }
 

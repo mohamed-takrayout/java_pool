@@ -13,16 +13,16 @@ public class User {
 
     public void setBalance(Integer balance) {
         if (balance == null || balance < 0) {
-            System.err.println("Illegal Balance: Balance must be a non-null, non-negative value");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Balance must be a non-null, non-negative value");
+            return;
         }
         this.balance = balance;
     }
 
     public void setName(String name) {
         if (name == null || name.trim().isEmpty()) {
-            System.err.println("Illegal Name: Name cannot be null or empty");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Name cannot be null or empty");
+            return;
         }
         this.name = name;
     }
@@ -40,6 +40,6 @@ public class User {
     }
 
     public String toString() {
-        return "Name: "+ getName() + " ID : " + getId() + " Balance : " + getBalance();
+        return "Name: " + getName() + " ID : " + getId() + " Balance : " + getBalance();
     }
 }

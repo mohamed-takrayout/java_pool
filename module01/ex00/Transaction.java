@@ -1,9 +1,10 @@
 package ex00;
+
 import java.util.UUID;
 
 public class Transaction {
 
-    public enum Category{
+    public enum Category {
         DEBITS,
         CREDITS,
     }
@@ -18,32 +19,32 @@ public class Transaction {
         this.identifier = UUID.randomUUID();
 
         if (sender == null) {
-            System.err.println("Sender is null");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Sender is null");
+            return;
         }
         if (recipient == null) {
-            System.err.println("Recipient is null");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Recipient is null");
+            return;
         }
         if (transferAmount == null) {
-            System.err.println("Please Enter A non null amount");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Please Enter A non null amount");
+            return;
         }
         if (category == null) {
-            System.err.println("Category is null");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Category is null");
+            return;
         }
         if (category == Category.DEBITS && transferAmount >= 0) {
-            System.err.println("Outgoing transaction amount must be negative");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Outgoing transaction amount must be negative");
+            return;
         }
         if (category == Category.CREDITS && transferAmount <= 0) {
-            System.err.println("Incoming transaction amount must be positive");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Incoming transaction amount must be positive");
+            return;
         }
         if (category == Category.DEBITS && sender.getBalance() + transferAmount < 0) {
-            System.err.println("Insufficient funds:\ntry " + sender.getBalance() + " USD");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Insufficient funds try " + sender.getBalance() + " USD");
+            return;
         }
 
         setTransferAmount(transferAmount);
@@ -60,36 +61,38 @@ public class Transaction {
         }
     }
 
-    private void setRecipient(User recipient)
-    {
+    private void setRecipient(User recipient) {
         if (recipient == null) {
-            System.err.println("Recipient is null");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Recipient is null");
+            return;
         }
         this.recipient = recipient;
     }
+
     private void setSender(User sender) {
         if (sender == null) {
-            System.err.println("Sender is null");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Sender is null");
+            return;
         }
         if (transferAmount == null) {
-            System.err.println("Please Enter A non null amount");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Please Enter A non null amount");
+            return;
         }
         this.sender = sender;
     }
-    private void setCategory(Category category){
+
+    private void setCategory(Category category) {
         if (category == null) {
-            System.err.println("Category is null");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Category is null");
+            return;
         }
         this.category = category;
     }
+
     private void setTransferAmount(Integer transferAmount) {
         if (transferAmount == null) {
-            System.err.println("Please Enter A non null amount");
-            System.exit(-1);
+            System.err.println("Illegal Argument: Please Enter A non null amount");
+            return;
         }
         this.transferAmount = transferAmount;
     }
@@ -97,13 +100,16 @@ public class Transaction {
     public UUID getIdentifier() {
         return this.identifier;
     }
-    public Integer getTransferAmount(){
+
+    public Integer getTransferAmount() {
         return this.transferAmount;
     }
+
     public User getSender() {
         return sender;
     }
-    public User getRecipient(){
+
+    public User getRecipient() {
         return this.recipient;
     }
 

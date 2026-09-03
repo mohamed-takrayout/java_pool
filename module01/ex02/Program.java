@@ -24,20 +24,6 @@ public class Program {
         System.out.println("Get by ID 2:");
         System.out.println(usersList.getById(2));
         System.out.println("------------------------------------------------------");
-        try {
-            System.out.println("Get by Index 4:");
-            System.out.println(usersList.getByIndex(4));
-        } catch (UserNotFoundException e) {
-            System.err.println(e.getMessage());
-        }
-        System.out.println("------------------------------------------------------");
-        try {
-            System.out.println("Get by ID 4:");
-            System.out.println(usersList.getById(4));
-        } catch (UserNotFoundException e) {
-            System.err.println(e.getMessage());
-        }
-        System.out.println("------------------------------------------------------");
         usersList.add(new User("D", 400));
         usersList.add(new User("E", 500));
         usersList.add(new User("F", 600));
@@ -46,6 +32,6 @@ public class Program {
         usersList.add(new User("I", 900));
         usersList.add(new User("J", 1000));
         usersList.add(new User("K", 1100));
-        System.out.println("the size of the list is: " + usersList.getSize());
+        System.out.println("Total users: " + usersList.getSize());
     }
 }
