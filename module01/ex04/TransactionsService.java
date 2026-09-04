@@ -31,13 +31,12 @@ public class TransactionsService {
     public void performTransfer(int senderId, int recipientId, Integer amount)
             throws IllegalTransactionException, UserNotFoundException {
         if (amount == null || amount <= 0) {
-            System.err.println("Illegal argument: Transfer amount must be positive");
-            return;
+            throw new IllegalTransactionException("Transfer amount must be positive");
         }
         User sender = usersList.getById(senderId);
         User recipient = usersList.getById(recipientId);
         if (sender.getBalance() - amount < 0) {
-            throw new IllegalTransactionException("Insufficient balance for transfer");
+            throw new IllegalTransactionException("Insufficient balance for transfer try " + sender.getBalance());
         }
         Transaction debit = new Transaction(sender, recipient, amount * -1, Transaction.Category.DEBITS);
         Transaction credit = new Transaction(debit);
@@ -52,10 +51,10 @@ public class TransactionsService {
         return user.getTransactions().toArray();
     }
 
-    public void removeTransactionById(int userId, UUID transactionId)
+    public Transaction removeTransactionById(int userId, UUID transactionId)
             throws UserNotFoundException, TransactionNotFoundException {
         User user = usersList.getById(userId);
-        user.getTransactions().removeTransactionById(transactionId);
+        return user.getTransactions().removeTransactionById(transactionId);
     }
 
     public Transaction[] getUnpairedTransactions() {

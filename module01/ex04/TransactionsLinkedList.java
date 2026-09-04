@@ -36,25 +36,24 @@ public class TransactionsLinkedList implements TransactionsList {
         size++;
     }
 
-    public void removeTransactionById(UUID id) throws TransactionNotFoundException {
-        if (id == null) {
-            System.err.println("Illegal Argument: ID cannot be null");
-            return;
-        }
-        if (head == null) {
+    public Transaction removeTransactionById(UUID id) throws TransactionNotFoundException {
+        Transaction removedTransaction;
+        if (id == null || head == null) {
             throw new TransactionNotFoundException("Transaction with ID " + id + " not found");
         }
         if (head.transaction.getIdentifier().equals(id)) {
+            removedTransaction = head.transaction;
             head = head.next;
             size--;
-            return;
+            return removedTransaction;
         }
         Node current = head;
         while (current.next != null) {
             if (current.next.transaction.getIdentifier().equals(id)) {
+                removedTransaction = current.next.transaction;
                 current.next = current.next.next;
                 size--;
-                return;
+                return removedTransaction;
             }
             current = current.next;
         }
