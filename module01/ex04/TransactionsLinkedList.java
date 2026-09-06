@@ -6,7 +6,7 @@ public class TransactionsLinkedList implements TransactionsList {
     private Node head;
     private int size;
 
-    private static class Node {
+    private class Node {
         Transaction transaction;
         Node next;
 

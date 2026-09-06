@@ -3,7 +3,7 @@ package ex05;
 import java.util.UUID;
 
 public class TransactionsService {
-    private final UsersList usersList;
+    private UsersList usersList;
 
     public TransactionsService() {
         this.usersList = new UsersArrayList();

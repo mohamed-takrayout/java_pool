@@ -1,10 +1,10 @@
 package ex03;
 
 public class User {
-    private final int id;
+    private int id;
     private String name;
     private Integer balance;
-    private final TransactionsList transactions;
+    private TransactionsList transactions;
 
     public User(String name, Integer balance) {
         this.id = UserIdsGenerator.getInstance().generateId();

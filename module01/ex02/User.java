@@ -1,7 +1,7 @@
 package ex02;
 
 public class User {
-    private final int id;
+    private int id;
     private String name;
     private Integer balance;
 

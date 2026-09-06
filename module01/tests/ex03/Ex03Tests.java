@@ -1,11 +1,11 @@
 package module01.tests.ex03;
 
+import ex03.Transaction;
+import ex03.TransactionNotFoundException;
+import ex03.TransactionsLinkedList;
+import ex03.TransactionsList;
+import ex03.User;
 import java.util.UUID;
-import module01.ex03.Transaction;
-import module01.ex03.TransactionNotFoundException;
-import module01.ex03.TransactionsLinkedList;
-import module01.ex03.TransactionsList;
-import module01.ex03.User;
 
 public class Ex03Tests {
     private static void assertTrue(boolean condition, String message) {
@@ -21,24 +21,24 @@ public class Ex03Tests {
     }
 
     private static void testAddTransaction() {
-        User alice = new User("Alice", 1000);
-        User bob = new User("Bob", 500);
+        User a = new User("A", 1000);
+        User b = new User("B", 500);
         TransactionsList transactions = new TransactionsLinkedList();
 
-        Transaction tx1 = new Transaction(alice, bob, 100);
+        Transaction tx1 = new Transaction(a, b, 100);
         transactions.addTransaction(tx1);
 
         assertEquals(1, transactions.toArray().length, "Should have 1 transaction after adding");
     }
 
     private static void testAddMultipleTransactions() {
-        User alice = new User("Alice", 1000);
-        User bob = new User("Bob", 500);
+        User a = new User("A", 1000);
+        User b = new User("B", 500);
         TransactionsList transactions = new TransactionsLinkedList();
 
-        Transaction tx1 = new Transaction(alice, bob, 100);
-        Transaction tx2 = new Transaction(alice, bob, 50);
-        Transaction tx3 = new Transaction(bob, alice, 25);
+        Transaction tx1 = new Transaction(a, b, 100);
+        Transaction tx2 = new Transaction(a, b, 50);
+        Transaction tx3 = new Transaction(b, a, 25);
 
         transactions.addTransaction(tx1);
         transactions.addTransaction(tx2);
@@ -48,12 +48,12 @@ public class Ex03Tests {
     }
 
     private static void testToArray() {
-        User alice = new User("Alice", 1000);
-        User bob = new User("Bob", 500);
+        User a = new User("A", 1000);
+        User b = new User("B", 500);
         TransactionsList transactions = new TransactionsLinkedList();
 
-        Transaction tx1 = new Transaction(alice, bob, 100);
-        Transaction tx2 = new Transaction(alice, bob, 50);
+        Transaction tx1 = new Transaction(a, b, 100);
+        Transaction tx2 = new Transaction(a, b, 50);
 
         transactions.addTransaction(tx1);
         transactions.addTransaction(tx2);
@@ -64,12 +64,12 @@ public class Ex03Tests {
     }
 
     private static void testRemoveTransactionById() {
-        User alice = new User("Alice", 1000);
-        User bob = new User("Bob", 500);
+        User a = new User("A", 1000);
+        User b = new User("B", 500);
         TransactionsList transactions = new TransactionsLinkedList();
 
-        Transaction tx1 = new Transaction(alice, bob, 100);
-        Transaction tx2 = new Transaction(alice, bob, 50);
+        Transaction tx1 = new Transaction(a, b, 100);
+        Transaction tx2 = new Transaction(a, b, 50);
 
         transactions.addTransaction(tx1);
         transactions.addTransaction(tx2);
@@ -82,11 +82,11 @@ public class Ex03Tests {
     }
 
     private static void testRemoveTransactionNotFound() {
-        User alice = new User("Alice", 1000);
-        User bob = new User("Bob", 500);
+        User a = new User("A", 1000);
+        User b = new User("B", 500);
         TransactionsList transactions = new TransactionsLinkedList();
 
-        Transaction tx1 = new Transaction(alice, bob, 100);
+        Transaction tx1 = new Transaction(a, b, 100);
         transactions.addTransaction(tx1);
 
         try {
@@ -98,11 +98,11 @@ public class Ex03Tests {
     }
 
     private static void testRemoveOnlyTransaction() {
-        User alice = new User("Alice", 1000);
-        User bob = new User("Bob", 500);
+        User a = new User("A", 1000);
+        User b = new User("B", 500);
         TransactionsList transactions = new TransactionsLinkedList();
 
-        Transaction tx1 = new Transaction(alice, bob, 100);
+        Transaction tx1 = new Transaction(a, b, 100);
         transactions.addTransaction(tx1);
 
         transactions.removeTransactionById(tx1.getIdentifier());
@@ -110,12 +110,12 @@ public class Ex03Tests {
     }
 
     private static void testUserHasTransactionsList() {
-        User alice = new User("Alice", 1000);
-        TransactionsList transactions = alice.getTransactions();
+        User a = new User("A", 1000);
+        TransactionsList transactions = a.getTransactions();
 
         assertTrue(transactions != null, "User should have a non-null transactions list");
 
-        Transaction tx = new Transaction(alice, new User("Bob", 500), 100);
+        Transaction tx = new Transaction(a, new User("B", 500), 100);
         transactions.addTransaction(tx);
 
         assertEquals(1, transactions.toArray().length, "User's transaction list should contain the added transaction");

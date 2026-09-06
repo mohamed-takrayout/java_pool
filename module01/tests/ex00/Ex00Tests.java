@@ -1,9 +1,9 @@
 package module01.tests.ex00;
 
+import ex00.Transaction;
+import ex00.User;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import module01.ex00.Transaction;
-import module01.ex00.User;
 
 public class Ex00Tests {
     private static void assertTrue(boolean condition, String message) {
@@ -19,8 +19,8 @@ public class Ex00Tests {
     }
 
     private static void testValidOutgoingTransferUpdatesBalances() {
-        User sender = new User(1, "Alice", 1000L);
-        User recipient = new User(2, "Bob", 500L);
+        User sender = new User(1, "A", 1000L);
+        User recipient = new User(2, "B", 500L);
 
         Transaction tx = new Transaction(sender, recipient, -250L, Transaction.Category.DEBITS);
 
@@ -33,8 +33,8 @@ public class Ex00Tests {
     }
 
     private static void testValidIncomingTransferUpdatesBalances() {
-        User sender = new User(3, "Alice", 1000L);
-        User recipient = new User(4, "Bob", 500L);
+        User sender = new User(3, "A", 1000L);
+        User recipient = new User(4, "B", 500L);
 
         Transaction tx = new Transaction(sender, recipient, 250L, Transaction.Category.CREDITS);
 

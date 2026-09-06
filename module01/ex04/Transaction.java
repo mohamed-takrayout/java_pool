@@ -9,7 +9,7 @@ public class Transaction {
         CREDITS,
     }
 
-    private final UUID identifier;
+    private UUID identifier;
     private User recipient;
     private User sender;
     private Category category;

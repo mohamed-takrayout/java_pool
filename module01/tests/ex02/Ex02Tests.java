@@ -1,9 +1,9 @@
 package module01.tests.ex02;
 
-import module01.ex02.User;
-import module01.ex02.UserNotFoundException;
-import module01.ex02.UsersArrayList;
-import module01.ex02.UsersList;
+import ex02.User;
+import ex02.UserNotFoundException;
+import ex02.UsersArrayList;
+import ex02.UsersList;
 
 public class Ex02Tests {
     private static void assertTrue(boolean condition, String message) {
@@ -20,8 +20,8 @@ public class Ex02Tests {
 
     private static void testAddUserAndGetCount() {
         UsersList users = new UsersArrayList();
-        User user1 = new User("Alice", 100);
-        User user2 = new User("Bob", 200);
+        User user1 = new User("A", 100);
+        User user2 = new User("B", 200);
 
         assertEquals(0, users.getUsersCount(), "Initial count should be 0");
 
@@ -34,8 +34,8 @@ public class Ex02Tests {
 
     private static void testGetUserById() {
         UsersList users = new UsersArrayList();
-        User user1 = new User("Alice", 100);
-        User user2 = new User("Bob", 200);
+        User user1 = new User("A", 100);
+        User user2 = new User("B", 200);
 
         users.addUser(user1);
         users.addUser(user2);
@@ -49,22 +49,22 @@ public class Ex02Tests {
 
     private static void testGetUserByIndex() {
         UsersList users = new UsersArrayList();
-        User user1 = new User("Alice", 100);
-        User user2 = new User("Bob", 200);
-        User user3 = new User("Charlie", 300);
+        User user1 = new User("A", 100);
+        User user2 = new User("B", 200);
+        User user3 = new User("C", 300);
 
         users.addUser(user1);
         users.addUser(user2);
         users.addUser(user3);
 
         User retrieved0 = users.getUserByIndex(0);
-        assertEquals(user1.getName(), retrieved0.getName(), "User at index 0 should be Alice");
+        assertEquals(user1.getName(), retrieved0.getName(), "User at index 0 should be A");
 
         User retrieved1 = users.getUserByIndex(1);
-        assertEquals(user2.getName(), retrieved1.getName(), "User at index 1 should be Bob");
+        assertEquals(user2.getName(), retrieved1.getName(), "User at index 1 should be B");
 
         User retrieved2 = users.getUserByIndex(2);
-        assertEquals(user3.getName(), retrieved2.getName(), "User at index 2 should be Charlie");
+        assertEquals(user3.getName(), retrieved2.getName(), "User at index 2 should be C");
     }
 
     private static void testArrayGrowth() {
@@ -86,7 +86,7 @@ public class Ex02Tests {
 
     private static void testGetUserByIdNotFound() {
         UsersList users = new UsersArrayList();
-        User user1 = new User("Alice", 100);
+        User user1 = new User("A", 100);
         users.addUser(user1);
 
         try {
@@ -99,7 +99,7 @@ public class Ex02Tests {
 
     private static void testGetUserByIndexOutOfBounds() {
         UsersList users = new UsersArrayList();
-        User user1 = new User("Alice", 100);
+        User user1 = new User("A", 100);
         users.addUser(user1);
 
         try {
@@ -112,7 +112,7 @@ public class Ex02Tests {
 
     private static void testGetUserByIndexNegative() {
         UsersList users = new UsersArrayList();
-        User user1 = new User("Alice", 100);
+        User user1 = new User("A", 100);
         users.addUser(user1);
 
         try {

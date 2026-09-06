@@ -4,9 +4,10 @@ public final class UserIdsGenerator {
     private static UserIdsGenerator instance;
     private int lastGeneratedId = 0;
 
-    private UserIdsGenerator() {}
+    private UserIdsGenerator() {
+    }
 
-    public static synchronized  UserIdsGenerator getInstance() {
+    public static UserIdsGenerator getInstance() {
         if (instance == null) {
             instance = new UserIdsGenerator();
         }

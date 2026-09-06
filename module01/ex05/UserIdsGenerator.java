@@ -7,7 +7,7 @@ public final class UserIdsGenerator {
     private UserIdsGenerator() {
     }
 
-    public static synchronized UserIdsGenerator getInstance() {
+    public static UserIdsGenerator getInstance() {
         if (instance == null) {
             instance = new UserIdsGenerator();
         }

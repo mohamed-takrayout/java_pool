@@ -1,8 +1,8 @@
 package ex05;
 
 public class Menu {
-    private final TransactionsService service = new TransactionsService();
-    private final java.util.Scanner sc = new java.util.Scanner(System.in);
+    private TransactionsService service = new TransactionsService();
+    private java.util.Scanner sc = new java.util.Scanner(System.in);
 
     private boolean isDevProfile = false;
 
