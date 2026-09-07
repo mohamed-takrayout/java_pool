@@ -36,8 +36,8 @@ public class Program {
             }
         }
         try (java.io.FileOutputStream resultFile = new java.io.FileOutputStream(OUTPUT_FILE)) {
+            scanner = new java.util.Scanner(System.in);
             while (true) {
-                scanner = new java.util.Scanner(System.in);
                 String fileName = scanner.nextLine();
                 if (fileName.equals("42")) {
                     break;
