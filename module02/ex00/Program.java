@@ -58,6 +58,7 @@ public class Program {
                             String fileType = SIGNATURES.get(key) + "\n";
                             resultFile.write(fileType.getBytes());
                             System.out.println("PROCESSED");
+                            resultFile.flush();
                             break;
                         }
                         i++;
