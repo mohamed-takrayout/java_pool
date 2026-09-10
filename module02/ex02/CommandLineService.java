@@ -1,0 +1,137 @@
+package ex02;
+
+import java.io.File;
+
+public class CommandLineService {
+    private java.nio.file.Path parentPath;
+    private java.util.Scanner scanner;
+    private String cmdString = "";
+
+    public CommandLineService(java.nio.file.Path parentPath) {
+        this.parentPath = parentPath;
+    }
+
+    private void renameFile(java.nio.file.Path filePath, java.nio.file.Path targetPath) {
+        try {
+            java.nio.file.Files.move(filePath, targetPath);
+        } catch (java.io.IOException | java.nio.file.InvalidPathException e) {
+            System.out.println("Error renaming file: " + e.getMessage());
+        }
+    }
+
+    private void moveFile(java.nio.file.Path sourcePath, java.nio.file.Path targetPath) {
+        try {
+            java.nio.file.Files.move(sourcePath, targetPath.resolve(sourcePath.getFileName()),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        } catch (java.io.IOException e) {
+            System.out.println("Error moving file: " + e.getMessage());
+        }
+    }
+
+    private void changeDirectory(java.nio.file.Path newPath) {
+        if (java.nio.file.Files.isDirectory(newPath)) {
+            parentPath = parentPath.resolve(newPath).normalize();
+        } else {
+            System.out.println("The specified path is not a directory.");
+        }
+    }
+
+    public static long getFolderSize(File folder) {
+        long length = 0;
+        File[] files = folder.listFiles();
+
+        if (files != null) {
+            for (File file : files) {
+                if (file.isFile()) {
+                    try {
+                        length += java.nio.file.Files.size(file.toPath());
+                    } catch (java.io.IOException e) {
+                    }
+                } else {
+                    length += getFolderSize(file);
+                }
+            }
+        }
+        return length;
+    }
+
+    private String getSizeWithUnit(long size) {
+
+        if (size < 1000) {
+            return size + " B";
+        } else if (size < 1000 * 1000) {
+            return String.format("%.2f", (float) size / 1000) + " KB";
+        } else {
+            return String.format("%.2f", (float) size / (1000 * 1000)) + " MB";
+        }
+    }
+
+    private void listDirContent() {
+        try (java.util.stream.Stream<java.nio.file.Path> paths = java.nio.file.Files.walk(parentPath, 1)) {
+            paths.forEach(path -> {
+                try {
+                    if (path.equals(parentPath)) {
+                        return;
+                    }
+                    String name = path.getName(path.getNameCount() - 1).toString();
+                    long size = 0;
+                    if (java.nio.file.Files.isDirectory(path)) {
+                        size = getFolderSize(path.toFile());
+                    } else {
+                        size = java.nio.file.Files.size(path);
+                    }
+                    System.out.println(name + " " + getSizeWithUnit(size));
+                } catch (java.io.IOException e) {
+                    e.printStackTrace();
+                }
+            });
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void runCommand() {
+        scanner = new java.util.Scanner(System.in);
+        String commandParts[];
+        while (true) {
+            try {
+                cmdString = scanner.nextLine();
+                cmdString = cmdString.trim();
+                if (cmdString.equals("exit")) {
+                    break;
+                }
+            } catch (java.util.NoSuchElementException | IllegalStateException e) {
+                System.out.println("Error : " + e.getMessage());
+                continue;
+            }
+            if (cmdString == null || cmdString.trim().isBlank()) {
+                continue;
+            }
+            commandParts = cmdString.split(" ");
+            if (commandParts.length == 1 && commandParts[0].equals("ls")) {
+                listDirContent();
+            } else if (commandParts.length == 2) {
+                if (commandParts[0].equals("cd")) {
+                    java.nio.file.Path p = java.nio.file.Paths.get(commandParts[1]);
+                    if (p.isAbsolute()) {
+                        changeDirectory(p);
+                    } else {
+                        java.nio.file.Path tmPath = parentPath.resolve(p);
+                        changeDirectory(tmPath);
+                    }
+                }
+            } else if (commandParts.length == 3) {
+                if (commandParts[0].equals("mv")) {
+                    java.nio.file.Path sourcePath = java.nio.file.Paths.get(commandParts[1]);
+                    java.nio.file.Path targetPath = java.nio.file.Paths.get(commandParts[2]);
+                    if (java.nio.file.Files.isDirectory(targetPath)) {
+                        moveFile(sourcePath, targetPath);
+                    } else {
+                        renameFile(sourcePath, targetPath);
+                    }
+                }
+            }
+            System.out.println(parentPath);
+        }
+    }
+}
