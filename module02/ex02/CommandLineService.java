@@ -1,14 +1,12 @@
 package ex02;
 
-import java.io.File;
-
 public class CommandLineService {
-    private java.nio.file.Path parentPath;
+    private java.nio.file.Path currentPath;
     private java.util.Scanner scanner;
     private String cmdString = "";
 
-    public CommandLineService(java.nio.file.Path parentPath) {
-        this.parentPath = parentPath;
+    public CommandLineService(java.nio.file.Path currentPath) {
+        this.currentPath = currentPath;
     }
 
     private void renameFile(java.nio.file.Path filePath, java.nio.file.Path targetPath) {
@@ -30,18 +28,17 @@ public class CommandLineService {
 
     private void changeDirectory(java.nio.file.Path newPath) {
         if (java.nio.file.Files.isDirectory(newPath)) {
-            parentPath = parentPath.resolve(newPath).normalize();
+            currentPath = currentPath.resolve(newPath).normalize();
         } else {
             System.out.println("The specified path is not a directory.");
         }
     }
 
-    public static long getFolderSize(File folder) {
+    public static long getFolderSize(java.io.File folder) {
         long length = 0;
-        File[] files = folder.listFiles();
-
+        java.io.File[] files = folder.listFiles();
         if (files != null) {
-            for (File file : files) {
+            for (java.io.File file : files) {
                 if (file.isFile()) {
                     try {
                         length += java.nio.file.Files.size(file.toPath());
@@ -56,7 +53,6 @@ public class CommandLineService {
     }
 
     private String getSizeWithUnit(long size) {
-
         if (size < 1000) {
             return size + " B";
         } else if (size < 1000 * 1000) {
@@ -67,10 +63,10 @@ public class CommandLineService {
     }
 
     private void listDirContent() {
-        try (java.util.stream.Stream<java.nio.file.Path> paths = java.nio.file.Files.walk(parentPath, 1)) {
+        try (java.util.stream.Stream<java.nio.file.Path> paths = java.nio.file.Files.walk(currentPath, 1)) {
             paths.forEach(path -> {
                 try {
-                    if (path.equals(parentPath)) {
+                    if (path.equals(currentPath)) {
                         return;
                     }
                     String name = path.getName(path.getNameCount() - 1).toString();
@@ -101,37 +97,62 @@ public class CommandLineService {
                     break;
                 }
             } catch (java.util.NoSuchElementException | IllegalStateException e) {
-                System.out.println("Error : " + e.getMessage());
+                System.out.println("Exception : " + e.getMessage());
                 continue;
             }
             if (cmdString == null || cmdString.trim().isBlank()) {
                 continue;
             }
             commandParts = cmdString.split(" ");
-            if (commandParts.length == 1 && commandParts[0].equals("ls")) {
-                listDirContent();
-            } else if (commandParts.length == 2) {
-                if (commandParts[0].equals("cd")) {
-                    java.nio.file.Path p = java.nio.file.Paths.get(commandParts[1]);
-                    if (p.isAbsolute()) {
-                        changeDirectory(p);
+            switch (commandParts.length) {
+                case 1 -> {
+                    if (commandParts[0].equals("ls")) {
+                        listDirContent();
                     } else {
-                        java.nio.file.Path tmPath = parentPath.resolve(p);
-                        changeDirectory(tmPath);
+                        System.out.println("the command you entered is not allowed : " + cmdString);
+                        continue;
                     }
                 }
-            } else if (commandParts.length == 3) {
-                if (commandParts[0].equals("mv")) {
-                    java.nio.file.Path sourcePath = java.nio.file.Paths.get(commandParts[1]);
-                    java.nio.file.Path targetPath = java.nio.file.Paths.get(commandParts[2]);
-                    if (java.nio.file.Files.isDirectory(targetPath)) {
-                        moveFile(sourcePath, targetPath);
+                case 2 -> {
+                    if (commandParts[0].equals("cd")) {
+                        java.nio.file.Path p = java.nio.file.Paths.get(commandParts[1]);
+                        if (p.isAbsolute()) {
+                            changeDirectory(p);
+                        } else {
+                            java.nio.file.Path tmPath = currentPath.resolve(p);
+                            changeDirectory(tmPath);
+                        }
                     } else {
-                        renameFile(sourcePath, targetPath);
+                        System.out.println("the command you entered is not allowed : " + cmdString);
+                        continue;
                     }
+                }
+                case 3 -> {
+                    if (commandParts[0].equals("mv")) {
+                        java.nio.file.Path sourcePath = java.nio.file.Paths.get(commandParts[1]);
+                        java.nio.file.Path targetPath = java.nio.file.Paths.get(commandParts[2]);
+                        if (!sourcePath.isAbsolute()) {
+                            sourcePath = currentPath.resolve(sourcePath).normalize();
+                        }
+                        if (!targetPath.isAbsolute()) {
+                            targetPath = currentPath.resolve(targetPath).normalize();
+                        }
+                        if (java.nio.file.Files.isDirectory(targetPath)) {
+                            moveFile(sourcePath, targetPath);
+                        } else {
+                            renameFile(sourcePath, targetPath);
+                        }
+                    } else {
+                        System.out.println("the command you entered is not allowed : " + cmdString);
+                        continue;
+                    }
+                }
+                default -> {
+                    System.out.println("the command you entered is not allowed : " + cmdString);
+                    continue;
                 }
             }
-            System.out.println(parentPath);
+            System.out.println(currentPath);
         }
     }
 }
