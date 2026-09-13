@@ -1,5 +1,8 @@
 package ex02;
 
+import java.io.File;
+import java.nio.file.Files;
+
 public class CommandLineService {
     private java.nio.file.Path currentPath;
     private java.util.Scanner scanner;
@@ -29,6 +32,7 @@ public class CommandLineService {
     private void changeDirectory(java.nio.file.Path newPath) {
         if (java.nio.file.Files.isDirectory(newPath)) {
             currentPath = currentPath.resolve(newPath).normalize();
+            System.out.println(currentPath);
         } else {
             System.out.println("The specified path is not a directory.");
         }
@@ -53,13 +57,7 @@ public class CommandLineService {
     }
 
     private String getSizeWithUnit(long size) {
-        if (size < 1000) {
-            return size + " B";
-        } else if (size < 1000 * 1000) {
-            return String.format("%.2f", (float) size / 1000) + " KB";
-        } else {
-            return String.format("%.2f", (float) size / (1000 * 1000)) + " MB";
-        }
+        return String.format("%.2f", (float) size / 1000) + " KB";
     }
 
     private void listDirContent() {
@@ -69,20 +67,18 @@ public class CommandLineService {
                     if (path.equals(currentPath)) {
                         return;
                     }
-                    String name = path.getName(path.getNameCount() - 1).toString();
+                    String name = path.getFileName().toString();
                     long size = 0;
-                    if (java.nio.file.Files.isDirectory(path)) {
+                    if (java.nio.file.Files.isDirectory(path) && !java.nio.file.Files.isSymbolicLink(path)) {
                         size = getFolderSize(path.toFile());
                     } else {
                         size = java.nio.file.Files.size(path);
                     }
                     System.out.println(name + " " + getSizeWithUnit(size));
                 } catch (java.io.IOException e) {
-                    e.printStackTrace();
                 }
             });
         } catch (java.io.IOException e) {
-            e.printStackTrace();
         }
     }
 
@@ -94,6 +90,7 @@ public class CommandLineService {
                 cmdString = scanner.nextLine();
                 cmdString = cmdString.trim();
                 if (cmdString.equals("exit")) {
+                    scanner.close();
                     break;
                 }
             } catch (java.util.NoSuchElementException | IllegalStateException e) {
@@ -109,7 +106,7 @@ public class CommandLineService {
                     if (commandParts[0].equals("ls")) {
                         listDirContent();
                     } else {
-                        System.out.println("the command you entered is not allowed : " + cmdString);
+                        System.out.println("Unknown Command line : " + cmdString);
                         continue;
                     }
                 }
@@ -123,7 +120,7 @@ public class CommandLineService {
                             changeDirectory(tmPath);
                         }
                     } else {
-                        System.out.println("the command you entered is not allowed : " + cmdString);
+                        System.out.println("Unknown Command line : " + cmdString);
                         continue;
                     }
                 }
@@ -143,16 +140,15 @@ public class CommandLineService {
                             renameFile(sourcePath, targetPath);
                         }
                     } else {
-                        System.out.println("the command you entered is not allowed : " + cmdString);
+                        System.out.println("Unknown Command line : " + cmdString);
                         continue;
                     }
                 }
                 default -> {
-                    System.out.println("the command you entered is not allowed : " + cmdString);
+                    System.out.println("Unknown Command line : " + cmdString);
                     continue;
                 }
             }
-            System.out.println(currentPath);
         }
     }
 }

@@ -1,3 +1,5 @@
+package ex01;
+
 public class Program {
     private static final java.util.Map<String, Integer> DICTIONARY = new java.util.HashMap<>();
     private static final java.util.Map<String, Integer> DICTIONARY_FILE1 = new java.util.HashMap<>();
@@ -14,8 +16,6 @@ public class Program {
         }
         String inputFile1 = args[0];
         String inputFile2 = args[1];
-        System.out.println("Input file: " + inputFile1);
-        System.out.println("Output file: " + inputFile2);
         try {
 
             for (String word : getWordsFromFile(inputFile1)) {
@@ -51,10 +51,9 @@ public class Program {
             vectorFile2[i] = DICTIONARY_FILE2.getOrDefault(word, 0);
             i++;
         }
-        System.out.println("Vector for file 1: " + java.util.Arrays.toString(vectorFile1));
-        System.out.println("Vector for file 2: " + java.util.Arrays.toString(vectorFile2));
         double similarity = calculateCosineSimilarity(vectorFile1, vectorFile2);
-        System.out.printf("Cosine similarity: %.4f%n", similarity);
+        String output = String.format("Similarity: %.2f", (int) (similarity * 100) / 100.0);
+        System.out.println(output);
     }
 
     private static java.util.ArrayList<String> getWordsFromFile(String filePath)
@@ -76,7 +75,8 @@ public class Program {
         }
     }
 
-    private static void writeDictionaryToFile(String filePath) throws java.io.IOException, java.nio.file.InvalidPathException {
+    private static void writeDictionaryToFile(String filePath)
+            throws java.io.IOException, java.nio.file.InvalidPathException {
         try (java.io.BufferedWriter writer = java.nio.file.Files.newBufferedWriter(java.nio.file.Paths.get(filePath),
                 java.nio.charset.StandardCharsets.UTF_8)) {
             for (java.util.Map.Entry<String, Integer> entry : DICTIONARY.entrySet()) {
@@ -90,18 +90,20 @@ public class Program {
         if (vector1.length != vector2.length) {
             throw new IllegalArgumentException("Vectors must have the same length");
         }
-        double dotProduct = 0.0;
+        double nominator = 0.0;
         double normVector1 = 0.0;
         double normVector2 = 0.0;
+        double denominator;
         for (int i = 0; i < vector1.length; i++) {
-            dotProduct += vector1[i] * vector2[i];
+            nominator += vector1[i] * vector2[i];
             normVector1 += Math.pow(vector1[i], 2);
             normVector2 += Math.pow(vector2[i], 2);
         }
         if (normVector1 == 0 || normVector2 == 0) {
             return 0.0;
         }
-        return dotProduct / (Math.sqrt(normVector1) * Math.sqrt(normVector2));
+        denominator = Math.sqrt(normVector1) * Math.sqrt(normVector2);
+        return ((int) (nominator * 100) / 100.0) / ((int) (denominator * 100) / 100.0);
     }
 
 }

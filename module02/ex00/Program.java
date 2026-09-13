@@ -1,7 +1,5 @@
 package ex00;
 
-import java.io.File;
-
 public class Program {
 
     private static final String SIGNATURES_FILE = "signatures.txt";
@@ -13,7 +11,7 @@ public class Program {
     public static void main(String[] args) {
         java.util.Scanner scanner = null;
         String line;
-        File fileSignatures = new java.io.File(SIGNATURES_FILE);
+        java.io.File fileSignatures = new java.io.File(SIGNATURES_FILE);
         try {
             scanner = new java.util.Scanner(fileSignatures);
             while (scanner.hasNextLine()) {
