@@ -29,7 +29,7 @@ public class Program {
         int startIndex = 0;
         int endIndex = eachThreadArraySize - 1;
         for (int i = 0; i < threadsCount; i++) {
-            adderArray[i] = new Adder(i + 1,startIndex, endIndex, randomData);
+            adderArray[i] = new Adder(i + 1, startIndex, endIndex, randomData);
             startIndex = endIndex + 1;
             if (i + 2 == threadsCount) {
                 endIndex = randomData.length - 1;

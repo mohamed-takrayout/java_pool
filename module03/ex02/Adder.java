@@ -1,6 +1,7 @@
 package ex02;
 
 public class Adder extends Thread {
+
     private Integer startIndex;
     private Integer endIndex;
     private Integer[] dataArray;
@@ -19,7 +20,7 @@ public class Adder extends Thread {
             sum += dataArray[i];
         }
         System.out.printf("Thread %d: from %d to %d sum is %d \n", this.threadId, getStartIndex(),
-                    getEndIndex(), getSum());
+                getEndIndex(), getSum());
     }
 
     public Long getSum() {
