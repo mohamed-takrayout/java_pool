@@ -1,53 +1,53 @@
 package ex03;
 
 import java.io.IOException;
+import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.concurrent.LinkedBlockingQueue;
 
 public class Consumer implements Runnable {
 
-    private java.util.concurrent.LinkedBlockingQueue<java.net.URL> linkedBlockingQueue;
+    private final LinkedBlockingQueue<URL> linkedBlockingQueue;
 
-    public Consumer(java.util.concurrent.LinkedBlockingQueue<java.net.URL> linkedBlockingQueue) {
+    public Consumer(LinkedBlockingQueue<URL> linkedBlockingQueue) {
         this.linkedBlockingQueue = linkedBlockingQueue;
     }
-    private Integer currentFileNumber;
 
+    @Override
     public void run() {
-        java.nio.file.Path upload = java.nio.file.Paths.get("../upload");
-        if (!java.nio.file.Files.exists(upload)) {
-            try {
-                java.nio.file.Files.createDirectory(upload);
-            } catch (IOException ex) {
-                System.getLogger(Consumer.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-            }
+        Path upload = Paths.get("upload");
+        try {
+            Files.createDirectories(upload);
+        } catch (IOException ex) {
+            System.getLogger(Consumer.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            return;
         }
-        while (true) {
-            currentFileNumber = Program.fileNumber.get();
-            java.io.InputStream inputStream = null;
-            try {
-                java.net.URL linkUrl = linkedBlockingQueue.take();
-                // System.out.println("removing link from consumer queue :" + linkUrl.toString());
+        try {
+            while (true) {
+                URL linkUrl = linkedBlockingQueue.take();
+                if (Producer.POISON_PILL.equals(linkUrl)) {
+                    return;
+                }
+                int currentFileNumber = Program.fileNumber.getAndIncrement();
+                String fileName = Paths.get(linkUrl.getPath()).getFileName().toString();
+                System.out.println(Thread.currentThread().getName() + " start download file number "
+                        + currentFileNumber + " with name " + fileName);
 
-                String[] fileName = linkUrl.toString().split("/");
-                System.out.println(Thread.currentThread().getName() + " start download file number " + currentFileNumber + " with name " + fileName[fileName.length - 1]);
-                inputStream = linkUrl.openStream();
-                java.nio.file.Files.copy(inputStream, new java.io.File("upload/" + fileName[fileName.length - 1]).toPath());
-                System.out.println(Thread.currentThread().getName() + " finish download file number " + currentFileNumber + " with name " + fileName[fileName.length - 1]);
-            } catch (InterruptedException | IOException ex) {
-                System.err.println("Error while trying to download file number " + currentFileNumber);
-                System.out.println(ex);
-                ex.printStackTrace();
-            } finally {
-                try {
-                    if (inputStream != null) {
-                        inputStream.close();
-                        break;
-                    }
+                try (java.io.InputStream inputStream = linkUrl.openStream()) {
+                    Files.copy(inputStream, upload.resolve(fileName),
+                            java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    System.out.println(Thread.currentThread().getName() + " finish download file number "
+                            + currentFileNumber + " with name " + fileName);
                 } catch (IOException ex) {
+                    System.err.println("Error while trying to download file number " + currentFileNumber);
                     System.getLogger(Consumer.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                 }
-                Program.fileNumber.incrementAndGet();
             }
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            System.getLogger(Consumer.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
-
     }
 }
