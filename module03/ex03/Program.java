@@ -15,9 +15,9 @@ public class Program {
         }
         threadsCount = parser.getThreadsCount();
         Thread producerThread = new Thread(new Producer(linkedBlockingQueue, threadsCount));
-        java.util.LinkedList<Thread> consumerThreads = new java.util.LinkedList<>();
+        Thread[] consumerThreads = new Thread[threadsCount];
         for (int i = 0; i < threadsCount; i++) {
-            consumerThreads.add(new Thread(new Consumer(linkedBlockingQueue)));
+            consumerThreads[i] = new Thread(new Consumer(linkedBlockingQueue));
         }
         producerThread.start();
         for (Thread t : consumerThreads) {
@@ -27,13 +27,13 @@ public class Program {
             try {
                 t.join();
             } catch (InterruptedException ex) {
-                System.getLogger(Program.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                System.err.println("Exception " + ex.getClass().getName() + " : " + ex.getMessage());
             }
         }
         try {
             producerThread.join();
         } catch (InterruptedException ex) {
-            System.getLogger(Program.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            System.err.println("Exception " + ex.getClass().getName() + " : " + ex.getMessage());
         }
     }
 }

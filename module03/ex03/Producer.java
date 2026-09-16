@@ -25,7 +25,6 @@ public class Producer implements Runnable {
         this.consumersCount = consumersCount;
     }
 
-    @Override
     public void run() {
         java.io.File files_urls = new java.io.File(FILES_URLS);
         try (Scanner scanner = new Scanner(files_urls)) {
@@ -41,17 +40,17 @@ public class Producer implements Runnable {
                         URL url = new java.net.URI(lnk).toURL();
                         linkedBlockingQueue.put(url);
                     } catch (java.net.MalformedURLException ex) {
-                        System.getLogger(Program.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                        System.err.println("Exception " + ex);
                     } catch (URISyntaxException ex) {
-                        System.getLogger(Producer.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+                        System.err.println("Exception " + ex.getClass().getName() + " : " + ex.getMessage());
                     }
                 }
             }
         } catch (java.io.FileNotFoundException ex) {
-            System.getLogger(Producer.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            System.err.println("Exception " + ex.getClass().getName() + " : " + ex.getMessage());
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
-            System.getLogger(Producer.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            System.err.println("Exception " + ex.getClass().getName() + " : " + ex.getMessage());
         } finally {
             sendPoisonPills();
         }

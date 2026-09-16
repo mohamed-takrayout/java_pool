@@ -15,13 +15,12 @@ public class Consumer implements Runnable {
         this.linkedBlockingQueue = linkedBlockingQueue;
     }
 
-    @Override
     public void run() {
         Path upload = Paths.get("upload");
         try {
             Files.createDirectories(upload);
         } catch (IOException ex) {
-            System.getLogger(Consumer.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            System.err.println("Exception " + ex.getClass().getName() + " : " + ex.getMessage());
             return;
         }
         try {
@@ -41,13 +40,13 @@ public class Consumer implements Runnable {
                     System.out.println(Thread.currentThread().getName() + " finish download file number "
                             + currentFileNumber + " with name " + fileName);
                 } catch (IOException ex) {
+                    System.err.println("Exception " + ex.getClass().getName() + ": " + ex.getMessage());
                     System.err.println("Error while trying to download file number " + currentFileNumber);
-                    System.getLogger(Consumer.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
                 }
             }
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
-            System.getLogger(Consumer.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            System.err.println("Exception " + ex.getClass().getName() + " : " + ex.getMessage());
         }
     }
 }
