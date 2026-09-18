@@ -1,7 +1,5 @@
-To make a package do:
-(from the ImageToChar directory)
-1. Make a folder for target
-mkdir target
+To make a package you need to:
+1. enter the ImageToChar directory
 
 2. Run compiler with target attribute
 javac -d target src/java/fr/_42/printer/app/Program.java src/java/fr/_42/printer/app/ArgumentParser.java src/java/fr/_42/printer/logic/Converter.java
