@@ -5,15 +5,15 @@ To make a package you need to:
 rm -rf target
 
 3. Run compiler with target attribute
-javac -d target -cp lib/JColor-6.0.1.jar:lib/jcommander-1.82.jar src/java/fr/_42/printer/app/Program.java src/java/fr/_42/printer/logic/Converter.java
+javac -d target -cp lib/JCDP-4.0.2.jar:lib/jcommander-1.82.jar src/java/fr/_42/printer/app/Program.java src/java/fr/_42/printer/logic/Converter.java
 
 
 4. Copy resources
 cp -R ./src/resources ./target/
 
 5. extract JColor and jcommander into the target folder
-jar xf lib/JColor-*.jar -C target
-jar xf lib/jcommander-*.jar -C target
+jar xf lib/JCDP-4.0.2.jar -C target
+jar xf lib/jcommander-1.82.jar -C target
 
 6. Make jar
 jar cvmf src/manifest.txt target/images-to-chars-printer.jar -C target .

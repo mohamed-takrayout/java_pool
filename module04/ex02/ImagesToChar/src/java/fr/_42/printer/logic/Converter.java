@@ -7,9 +7,9 @@ import java.io.InputStream;
 import javax.imageio.ImageIO;
 import com.beust.jcommander.Parameters;
 import com.beust.jcommander.Parameter;
-import com.diogonunes.jcolor.Attribute;
-import static com.diogonunes.jcolor.Ansi.colorize;
-import static com.diogonunes.jcolor.Attribute.*;
+import com.diogonunes.jcdp.color.ColoredPrinter;
+import com.diogonunes.jcdp.color.api.Ansi.BColor;
+import com.diogonunes.jcdp.color.api.Ansi.FColor;
 
 @Parameters(separators = "=")
 public class Converter {
@@ -17,7 +17,6 @@ public class Converter {
     private final int IMAGE_WIDTH = 16;
     private final int IMAGE_HEIGHT = 16;
     private final BufferedImage image;
-
     @Parameter(names = "--white", required = true)
     private static String whiteColor;
     @Parameter(names = "--black", required = true)
@@ -27,49 +26,46 @@ public class Converter {
         this.image = ImageIO.read(inputStream);
     }
 
-    private Color getColor(String color) {
+    private BColor getColor(String color) {
         return switch (color) {
             case "RED" ->
-                Color.RED;
+                BColor.RED;
             case "WHITE" ->
-                Color.WHITE;
+                BColor.WHITE;
             case "BLACK" ->
-                Color.BLACK;
+                BColor.BLACK;
             case "GREEN" ->
-                Color.GREEN;
+                BColor.GREEN;
             case "BLUE" ->
-                Color.BLUE;
+                BColor.BLUE;
             case "YELLOW" ->
-                Color.YELLOW;
-            case "ORANGE" ->
-                Color.ORANGE;
+                BColor.YELLOW;
+            case "MAGENTA" ->
+                BColor.MAGENTA;
+            case "CYAN" ->
+                BColor.CYAN;
             default ->
-                Color.BLACK;
+                BColor.NONE;
         };
     }
 
     public void converter() {
-        System.out.println("White :" + whiteColor);
-        System.out.println("Black :" + blackColor);
+        ColoredPrinter printerForWhite = new ColoredPrinter.Builder(0, false)
+                .background(getColor(whiteColor))
+                .build();
+        ColoredPrinter printerForBlack = new ColoredPrinter.Builder(0, false)
+                .background(getColor(blackColor))
+                .build();
         int currentPixelColor;
-        Attribute backgroundColor;
+
         for (int i = 0; i < IMAGE_HEIGHT; i++) {
             for (int j = 0; j < IMAGE_WIDTH; j++) {
                 currentPixelColor = image.getRGB(j, i);
                 if (currentPixelColor == Color.black.getRGB()) {
-                    backgroundColor = BACK_COLOR(
-                            getColor(blackColor).getRed(),
-                            getColor(blackColor).getGreen(),
-                            getColor(blackColor).getBlue()
-                    );
+                    printerForBlack.print("  ");
                 } else {
-                    backgroundColor = BACK_COLOR(
-                            getColor(whiteColor).getRed(),
-                            getColor(whiteColor).getGreen(),
-                            getColor(whiteColor).getBlue()
-                    );
+                    printerForWhite.print("  ");
                 }
-                System.out.print(colorize("  ", backgroundColor));
             }
             System.out.println();
         }
