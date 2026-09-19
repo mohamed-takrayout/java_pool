@@ -1,0 +1,2 @@
+main-class: fr._42.printer.app.Program
+class-path: target/
