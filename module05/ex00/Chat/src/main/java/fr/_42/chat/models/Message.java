@@ -9,42 +9,10 @@ public class Message {
     private User author;
     private Chatroom room;
     private String text;
-    private Date date; 
+    private Date date;
 
     public Message(Long id) {
         this.id = id;
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final Message msg = (Message) obj;
-        if (!Objects.equals(this.text, msg.text)) {
-            return false;
-        }
-        if (!Objects.equals(this.id, msg.id)) {
-            return false;
-        }
-        if (!Objects.equals(this.author, msg.author)) {
-            return false;
-        }
-        if (!Objects.equals(this.room, msg.room)) {
-            return false;
-        }
-        return Objects.equals(this.date, msg.date);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(this.id,this.author,this.room,this.text,this.date);
     }
 
     public Long getId() {
@@ -86,4 +54,50 @@ public class Message {
     public void setDate(Date date) {
         this.date = date;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final Message msg = (Message) obj;
+        if (!Objects.equals(this.text, msg.text)) {
+            return false;
+        }
+        if (!Objects.equals(this.id, msg.id)) {
+            return false;
+        }
+        if (!Objects.equals(this.author, msg.author)) {
+            return false;
+        }
+        if (!Objects.equals(this.room, msg.room)) {
+            return false;
+        }
+        return Objects.equals(this.date, msg.date);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.id, this.author, this.room, this.text, this.date);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Message{");
+        sb.append("id=").append(id);
+        sb.append(", author=").append(author);
+        sb.append(", room=").append(room);
+        sb.append(", text=").append(text);
+        sb.append(", date=").append(date);
+        sb.append('}');
+        return sb.toString();
+    }
+
 }

@@ -15,29 +15,8 @@ public class User {
         this.id = id;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(getId(), getLogin(), getPassword(), getAllRooms(), getUserRooms());
-    }
-
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj == null || this.getClass() != obj.getClass()) {
-            return false;
-        }
-        User usr = (User) obj;
-        return getId().equals(usr.getId()) && getLogin().equals(usr.getLogin()) && getPassword().equals(usr.getPassword()) && Objects.equals(getAllRooms(), usr.getAllRooms()) && Objects.equals(getUserRooms(), usr.getUserRooms());
-
-    }
-
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getLogin() {
@@ -70,6 +49,24 @@ public class User {
 
     public void setRooms(List<Chatroom> userRooms) {
         this.userRooms = userRooms;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj == null || this.getClass() != obj.getClass()) {
+            return false;
+        }
+        User usr = (User) obj;
+        return getId().equals(usr.getId()) && getLogin().equals(usr.getLogin()) && getPassword().equals(usr.getPassword()) && Objects.equals(getAllRooms(), usr.getAllRooms()) && Objects.equals(getUserRooms(), usr.getUserRooms());
+
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getId(), getLogin(), getPassword(), getAllRooms(), getUserRooms());
     }
 
     @Override
