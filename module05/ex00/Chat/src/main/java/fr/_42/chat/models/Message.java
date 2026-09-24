@@ -1,0 +1,89 @@
+package fr._42.chat.models;
+
+import java.util.Date;
+import java.util.Objects;
+
+public class Message {
+
+    private Long id;
+    private User author;
+    private Chatroom room;
+    private String text;
+    private Date date; 
+
+    public Message(Long id) {
+        this.id = id;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final Message msg = (Message) obj;
+        if (!Objects.equals(this.text, msg.text)) {
+            return false;
+        }
+        if (!Objects.equals(this.id, msg.id)) {
+            return false;
+        }
+        if (!Objects.equals(this.author, msg.author)) {
+            return false;
+        }
+        if (!Objects.equals(this.room, msg.room)) {
+            return false;
+        }
+        return Objects.equals(this.date, msg.date);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.id,this.author,this.room,this.text,this.date);
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public User getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(User author) {
+        this.author = author;
+    }
+
+    public Chatroom getRoom() {
+        return room;
+    }
+
+    public void setRoom(Chatroom room) {
+        this.room = room;
+    }
+
+    public String getText() {
+        return text;
+    }
+
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    public Date getDate() {
+        return date;
+    }
+
+    public void setDate(Date date) {
+        this.date = date;
+    }
+}
