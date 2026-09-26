@@ -11,9 +11,9 @@ public class DataSource {
 	private static HikariDataSource ds;
 
 	static {
-		config.setJdbcUrl( "url_to_postgresql");
-		config.setUsername( "" );
-		config.setPassword( "" );
+		config.setJdbcUrl( "jdbc:postgresql://localhost:5432/chat");
+		config.setUsername("alvares");
+		config.setPassword("alvaares");
 //		config.addDataSourceProperty( "cachePrepStmts" , "true" );
 //		config.addDataSourceProperty( "prepStmtCacheSize" , "250" );
 //		config.addDataSourceProperty( "prepStmtCacheSqlLimit" , "2048" );
