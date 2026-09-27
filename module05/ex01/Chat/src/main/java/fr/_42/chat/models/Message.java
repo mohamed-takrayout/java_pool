@@ -8,7 +8,7 @@ public class Message {
 
     private Long id;
     private User author;
-    private Chatroom room;
+    private Room room;
     private String text;
     private LocalDateTime date;
 
@@ -28,11 +28,11 @@ public class Message {
         this.author = author;
     }
 
-    public Chatroom getRoom() {
+    public Room getRoom() {
         return room;
     }
 
-    public void setRoom(Chatroom room) {
+    public void setRoom(Room room) {
         this.room = room;
     }
 

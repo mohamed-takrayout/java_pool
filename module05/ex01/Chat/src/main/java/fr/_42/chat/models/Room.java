@@ -3,7 +3,7 @@ package fr._42.chat.models;
 import java.util.List;
 import java.util.Objects;
 
-public class Chatroom {
+public class Room {
 
     private Long id;
     private String name;
@@ -38,7 +38,7 @@ public class Chatroom {
         this.messages = messages;
     }
 
-    public Chatroom(Long id) {
+    public Room(Long id) {
         this.id = id;
     }
 
@@ -50,17 +50,17 @@ public class Chatroom {
         if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
-        Chatroom chatroom = (Chatroom) obj;
-        if (!getId().equals(chatroom.getId())) {
+        Room Room = (Room) obj;
+        if (!getId().equals(Room.getId())) {
             return false;
         }
-        if (!getName().equals(chatroom.getName())) {
+        if (!getName().equals(Room.getName())) {
             return false;
         }
-        if (!getOwner().equals(chatroom.getOwner())) {
+        if (!getOwner().equals(Room.getOwner())) {
             return false;
         }
-        return Objects.equals(getMessages(), chatroom.getMessages());
+        return Objects.equals(getMessages(), Room.getMessages());
     }
 
     @Override
@@ -71,7 +71,7 @@ public class Chatroom {
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("Chatroom{");
+        sb.append("Room{");
         sb.append("id=").append(id);
         sb.append(", name=").append(name);
         sb.append(", owner=").append(owner);

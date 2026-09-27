@@ -8,7 +8,7 @@ import java.util.Optional;
 
 import javax.sql.DataSource;
 
-import fr._42.chat.models.Chatroom;
+import fr._42.chat.models.Room;
 import fr._42.chat.models.Message;
 import fr._42.chat.models.User;
 
@@ -16,12 +16,12 @@ public class MessagesRepositoryJdbcImpl implements MessagesRepository {
 
     private final DataSource dataSource;
     Repository<User> usersRepositoryJdbcImpl;
-    Repository<Chatroom> roomsRepositoryJdbcImpl;
+    Repository<Room> roomsRepositoryJdbcImpl;
 
     public MessagesRepositoryJdbcImpl(DataSource dataSource) {
         this.dataSource = dataSource;
         usersRepositoryJdbcImpl = new UsersRepositoryJdbcImpl(dataSource);
-        roomsRepositoryJdbcImpl = new ChatroomsRepositoryJdbcImpl(dataSource);
+        roomsRepositoryJdbcImpl = new RoomsRepositoryJdbcImpl(dataSource);
     }
 
     @Override
@@ -35,7 +35,7 @@ public class MessagesRepositoryJdbcImpl implements MessagesRepository {
             if (resultSet.next()) {
                 message = new Message(id);
                 User user = usersRepositoryJdbcImpl.findById(resultSet.getLong("author")).orElse(null);
-                Chatroom room = roomsRepositoryJdbcImpl.findById(resultSet.getLong("room")).orElse(null);
+                Room room = roomsRepositoryJdbcImpl.findById(resultSet.getLong("room")).orElse(null);
                 message.setAuthor(user);
                 message.setRoom(room);
                 message.setText(resultSet.getString("message"));

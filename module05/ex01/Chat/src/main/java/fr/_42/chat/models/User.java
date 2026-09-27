@@ -8,8 +8,8 @@ public class User {
     private Long id;
     private String login;
     private String password;
-    private List<Chatroom> allRooms;
-    private List<Chatroom> userRooms;
+    private List<Room> allRooms;
+    private List<Room> userRooms;
 
     public User(Long id) {
         this.id = id;
@@ -35,19 +35,19 @@ public class User {
         this.password = password;
     }
 
-    public List<Chatroom> getAllRooms() {
+    public List<Room> getAllRooms() {
         return allRooms;
     }
 
-    public void setAllRooms(List<Chatroom> allRooms) {
+    public void setAllRooms(List<Room> allRooms) {
         this.allRooms = allRooms;
     }
 
-    public List<Chatroom> getUserRooms() {
+    public List<Room> getUserRooms() {
         return userRooms;
     }
 
-    public void setRooms(List<Chatroom> userRooms) {
+    public void setRooms(List<Room> userRooms) {
         this.userRooms = userRooms;
     }
 
