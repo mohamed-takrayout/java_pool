@@ -8,8 +8,8 @@ import java.util.Optional;
 
 import javax.sql.DataSource;
 
-import fr._42.chat.models.Room;
 import fr._42.chat.models.Message;
+import fr._42.chat.models.Room;
 import fr._42.chat.models.User;
 
 public class MessagesRepositoryJdbcImpl implements MessagesRepository {
@@ -39,7 +39,7 @@ public class MessagesRepositoryJdbcImpl implements MessagesRepository {
                 message.setAuthor(user);
                 message.setRoom(room);
                 message.setText(resultSet.getString("message"));
-                message.setDate(resultSet.getTimestamp("date").toLocalDateTime());
+                message.setDateTime(resultSet.getTimestamp("date").toLocalDateTime());
             }
         } catch (SQLException ex) {
             System.err.println(ex);

@@ -21,7 +21,7 @@ public class Program {
                 System.out.println("author=" + msg.getAuthor() + ",");
                 System.out.println("room=" + msg.getRoom() + ",");
                 System.out.println("text=" + msg.getText() + ",");
-                System.out.println("dateTime=" + msg.getDate().format(DateTimeFormatter.ofPattern("dd/MM/yy HH:mm")));
+                System.out.println("dateTime=" + msg.getDateTime().format(DateTimeFormatter.ofPattern("dd/MM/yy HH:mm")));
                 System.out.println("}");
             } else {
                 System.out.println("no message with id :" + id);

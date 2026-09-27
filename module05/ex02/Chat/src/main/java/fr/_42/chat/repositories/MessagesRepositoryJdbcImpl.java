@@ -42,7 +42,7 @@ public class MessagesRepositoryJdbcImpl implements MessagesRepository {
                 message.setAuthor(user);
                 message.setRoom(room);
                 message.setText(resultSet.getString("message"));
-                message.setDate(resultSet.getTimestamp("date").toLocalDateTime());
+                message.setDateTime(resultSet.getTimestamp("date").toLocalDateTime());
             }
         } catch (SQLException ex) {
             System.err.println(ex);
@@ -69,7 +69,7 @@ public class MessagesRepositoryJdbcImpl implements MessagesRepository {
             pst.setLong(1, (long) message.getAuthor().getId());
             pst.setLong(2, (long) message.getRoom().getId());
             pst.setString(3, message.getText());
-            pst.setTimestamp(4, Timestamp.valueOf(message.getDate()));
+            pst.setTimestamp(4, Timestamp.valueOf(message.getDateTime()));
             pst.executeUpdate();
 
             try (ResultSet keys = pst.getGeneratedKeys()) {

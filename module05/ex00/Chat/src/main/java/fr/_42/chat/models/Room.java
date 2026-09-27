@@ -10,6 +10,18 @@ public class Room {
     private User owner;
     private List<Message> messages;
 
+    public Room(Long id) {
+        this.id = id;
+    }
+
+    public Room(Long id, String name, User owner, List<Message> messages) {
+        this.id = id;
+        this.messages = messages;
+        this.name = name;
+        this.owner = owner;
+    }
+
+
     public Long getId() {
         return id;
     }
@@ -36,10 +48,6 @@ public class Room {
 
     public void setMessages(List<Message> messages) {
         this.messages = messages;
-    }
-
-    public Room(Long id) {
-        this.id = id;
     }
 
     @Override
