@@ -4,12 +4,15 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Timestamp;
 import java.util.Optional;
 
 import javax.sql.DataSource;
 
-import fr._42.chat.models.Room;
+import fr._42.chat.exceptions.NotSavedSubEntityException;
 import fr._42.chat.models.Message;
+import fr._42.chat.models.Room;
 import fr._42.chat.models.User;
 
 public class MessagesRepositoryJdbcImpl implements MessagesRepository {
@@ -45,5 +48,37 @@ public class MessagesRepositoryJdbcImpl implements MessagesRepository {
             System.err.println(ex);
         }
         return Optional.ofNullable(message);
+    }
+
+    @Override
+    public void save(Message message) throws NotSavedSubEntityException {
+        try (Connection connection = dataSource.getConnection()) {
+            String sql = """
+            INSERT INTO
+                MESSAGES (author, room, message, date)
+                VALUES (?,?,?,?)
+            """;
+            PreparedStatement pst = connection.prepareStatement(
+                    sql,
+                    Statement.RETURN_GENERATED_KEYS
+            );
+            usersRepositoryJdbcImpl.findById(message.getAuthor().getId())
+                    .orElseThrow(() -> new NotSavedSubEntityException("author with provided id not found"));
+            roomsRepositoryJdbcImpl.findById(message.getRoom().getId())
+                    .orElseThrow(() -> new NotSavedSubEntityException("room with provided id not found"));
+            pst.setLong(1, (long) message.getAuthor().getId());
+            pst.setLong(2, (long) message.getRoom().getId());
+            pst.setString(3, message.getText());
+            pst.setTimestamp(4, Timestamp.valueOf(message.getDate()));
+            pst.executeUpdate();
+
+            try (ResultSet keys = pst.getGeneratedKeys()) {
+                if (keys.next()) {
+                    message.setId(keys.getLong(1));
+                }
+            }
+        } catch (SQLException ex) {
+            System.err.println(ex);
+        }
     }
 }

@@ -1,8 +1,12 @@
 package fr._42.chat.app;
 
-import java.time.format.DateTimeFormatter;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 
+import fr._42.chat.exceptions.NotSavedSubEntityException;
 import fr._42.chat.models.Message;
+import fr._42.chat.models.Room;
+import fr._42.chat.models.User;
 import fr._42.chat.repositories.DataSource;
 import fr._42.chat.repositories.MessagesRepository;
 import fr._42.chat.repositories.MessagesRepositoryJdbcImpl;
@@ -12,20 +16,14 @@ public class Program {
     public static void main(String[] args) {
         try {
             MessagesRepository msgRepo = new MessagesRepositoryJdbcImpl(DataSource.getInstance());
-            IO.println("Enter a message ID:");
-            Long id = Long.valueOf(IO.readln());
-            Message msg = msgRepo.findById(id).orElse(null);
-            if (msg != null) {
-                System.out.println("Message : {");
-                System.out.println("id=" + msg.getId() + ",");
-                System.out.println("author=" + msg.getAuthor() + ",");
-                System.out.println("room=" + msg.getRoom() + ",");
-                System.out.println("text=" + msg.getText() + ",");
-                System.out.println("dateTime=" + msg.getDate().format(DateTimeFormatter.ofPattern("dd/MM/yy HH:mm")));
-                System.out.println("}");
-            } else {
-                System.out.println("no message with id :" + id);
-            }
+            User creator = new User(5L, "user", "user", new ArrayList(), new ArrayList());
+            User author = creator;
+            Room room = new Room(3L, "room", creator, new ArrayList());
+            Message message = new Message(null, author, room, "Hello!", LocalDateTime.now());
+            msgRepo.save(message);
+            System.out.println(message.getId());
+        } catch(NotSavedSubEntityException e){
+            System.err.println(e);
         } finally {
             DataSource.getInstance().close();
         }
