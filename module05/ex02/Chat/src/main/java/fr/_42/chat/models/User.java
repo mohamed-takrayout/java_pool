@@ -15,6 +15,14 @@ public class User {
         this.id = id;
     }
 
+    public User(Long id, String login, String password, List<Room> allRooms, List<Room> userRooms) {
+        this.allRooms = allRooms;
+        this.id = id;
+        this.login = login;
+        this.password = password;
+        this.userRooms = userRooms;
+    }
+
     public Long getId() {
         return id;
     }

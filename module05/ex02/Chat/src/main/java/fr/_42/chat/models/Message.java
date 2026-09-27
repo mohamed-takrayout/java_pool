@@ -16,8 +16,20 @@ public class Message {
         this.id = id;
     }
 
+    public Message(Long id, User author, Room room, String text, LocalDateTime date) {
+        this.author = author;
+        this.date = date;
+        this.id = id;
+        this.room = room;
+        this.text = text;
+    }
+
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id){
+        this.id = id;
     }
 
     public User getAuthor() {
