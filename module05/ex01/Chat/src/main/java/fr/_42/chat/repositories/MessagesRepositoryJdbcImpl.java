@@ -1,44 +1,49 @@
 package fr._42.chat.repositories;
 
-import com.zaxxer.hikari.HikariDataSource;
-import fr._42.chat.models.Message;
-
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
 
-public class MessagesRepositoryJdbcImpl implements MessagesRepository{
-	private HikariDataSource dataSource;
-	public MessagesRepositoryJdbcImpl(HikariDataSource dataSource){
-		this.dataSource = dataSource;
-	}
+import javax.sql.DataSource;
 
-	@Override
-	public Optional<Message> findById(Long id) {
-//		UsersRepositoriesJdbcImpl usersRepositoriesJdbc = new UsersRepositoriesJdbcImpl();
-//		ChatroomRepositoriesJdbcImpl chatroomRepositoriesJdbc = new ChatroomRepositoriesJdbcImpl();
-		Message message = null;
-		try {
-			String sql = "select * from messages where id="+id;
+import fr._42.chat.models.Chatroom;
+import fr._42.chat.models.Message;
+import fr._42.chat.models.User;
 
-			PreparedStatement pst = dataSource.getConnection().prepareStatement(sql);
-//			pst.setLong(1, id);
-			ResultSet resultSet = pst.executeQuery();
-			resultSet.next();
+public class MessagesRepositoryJdbcImpl implements MessagesRepository {
 
-			message = (Message) resultSet;
-//			System.out.println("result "+ message);
-//			message.setMessageId(resultSet.getLong("id"));
-//			message.setAuthor(usersRepositoriesJdbc.findById(resultSet.getLong("author")).get());
-//			message.setRoom(chatroomRepositoriesJdbc.findById(resultSet.getLong("room")).get());
-//			message.setText(resultSet.getString("message"));
-//			message.setDate(resultSet.getTimestamp("date").toLocalDateTime());
+    private final DataSource dataSource;
+    Repository<User> usersRepositoryJdbcImpl;
+    Repository<Chatroom> roomsRepositoryJdbcImpl;
 
-		} catch (SQLException throwables) {
-//			throwables.printStackTrace();
-			System.err.println(""+ throwables);
-		}
-		return Optional.ofNullable(message);
-	}
+    public MessagesRepositoryJdbcImpl(DataSource dataSource) {
+        this.dataSource = dataSource;
+        usersRepositoryJdbcImpl = new UsersRepositoryJdbcImpl(dataSource);
+        roomsRepositoryJdbcImpl = new ChatroomsRepositoryJdbcImpl(dataSource);
+    }
+
+    @Override
+    public Optional<Message> findById(Long id) {
+        Message message = null;
+        try (Connection connection = dataSource.getConnection()) {
+            String sql = "select * from messages where id=?";
+            PreparedStatement pst = connection.prepareStatement(sql);
+            pst.setLong(1, id);
+            ResultSet resultSet = pst.executeQuery();
+            if (resultSet.next()) {
+                message = new Message(id);
+                User user = usersRepositoryJdbcImpl.findById(resultSet.getLong("author")).orElse(null);
+                Chatroom room = roomsRepositoryJdbcImpl.findById(resultSet.getLong("room")).orElse(null);
+                message.setAuthor(user);
+                message.setRoom(room);
+                message.setText(resultSet.getString("message"));
+                message.setDate(resultSet.getTimestamp("date").toLocalDateTime());
+            }
+        } catch (SQLException ex) {
+            System.err.println(ex);
+        }
+        return Optional.ofNullable(message);
+    }
 }

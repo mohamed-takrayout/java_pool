@@ -1,24 +1,24 @@
 create schema if not exists chat;
 
-drop table if exists chat.users, chat.rooms, chat.messages;
+drop table if exists users, rooms, messages;
 
 
-create table if not exists chat.users (
+create table if not exists users (
     id          bigserial primary key ,
     login       text not null ,
     password    varchar
 );
 
-create table if not exists chat.rooms (
+create table if not exists rooms (
     id        bigserial primary key ,
-    owner       bigint not null references chat.users(id),
+    owner       bigint not null references users(id),
     name   text not null
 );
 
-create table if not exists chat.messages (
+create table if not exists messages (
     id          bigserial primary key,
-    author      bigint not null references chat.users(id),
-    room        bigint not null references chat.rooms(id),
+    author      bigint not null references users(id),
+    room        bigint not null references rooms(id),
     message     text not null ,
     date   timestamp
 );

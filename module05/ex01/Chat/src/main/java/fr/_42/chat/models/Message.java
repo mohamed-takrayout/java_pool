@@ -1,6 +1,7 @@
 package fr._42.chat.models;
 
-import java.util.Date;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
 public class Message {
@@ -9,7 +10,7 @@ public class Message {
     private User author;
     private Chatroom room;
     private String text;
-    private Date date;
+    private LocalDateTime date;
 
     public Message(Long id) {
         this.id = id;
@@ -43,11 +44,11 @@ public class Message {
         this.text = text;
     }
 
-    public Date getDate() {
+    public LocalDateTime getDate() {
         return date;
     }
 
-    public void setDate(Date date) {
+    public void setDate(LocalDateTime date) {
         this.date = date;
     }
 
@@ -91,7 +92,7 @@ public class Message {
         sb.append(", author=").append(author);
         sb.append(", room=").append(room);
         sb.append(", text=").append(text);
-        sb.append(", date=").append(date);
+        sb.append(", date=").append(date.format(DateTimeFormatter.ofPattern("dd/MM/yy HH:mm")));
         sb.append('}');
         return sb.toString();
     }
