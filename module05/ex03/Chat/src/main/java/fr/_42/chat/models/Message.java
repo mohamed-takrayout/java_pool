@@ -28,7 +28,7 @@ public class Message {
         return id;
     }
 
-    public void setId(Long id){
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -104,8 +104,13 @@ public class Message {
         sb.append(", author=").append(author);
         sb.append(", room=").append(room);
         sb.append(", text=").append(text);
-        sb.append(", date=").append(date.format(DateTimeFormatter.ofPattern("dd/MM/yy HH:mm")));
-        sb.append('}');
+        sb.append(", date=");
+        if (date != null) {
+            sb.append(date.format(DateTimeFormatter.ofPattern("dd/MM/yy HH:mm")));
+        } else {
+            sb.append("null");
+        }
+        sb.append("}");
         return sb.toString();
     }
 

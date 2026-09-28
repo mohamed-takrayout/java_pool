@@ -11,6 +11,7 @@ import java.util.Optional;
 import javax.sql.DataSource;
 
 import fr._42.chat.exceptions.NotSavedSubEntityException;
+import fr._42.chat.exceptions.NotUpdatedEntityException;
 import fr._42.chat.models.Message;
 import fr._42.chat.models.Room;
 import fr._42.chat.models.User;
@@ -42,7 +43,11 @@ public class MessagesRepositoryJdbcImpl implements MessagesRepository {
                 message.setAuthor(user);
                 message.setRoom(room);
                 message.setText(resultSet.getString("message"));
-                message.setDateTime(resultSet.getTimestamp("date").toLocalDateTime());
+                if (resultSet.getTimestamp("date") != null) {
+                    message.setDateTime(resultSet.getTimestamp("date").toLocalDateTime());
+                } else {
+                    message.setDateTime(null);
+                }
             }
         } catch (SQLException ex) {
             System.err.println(ex);
@@ -76,6 +81,36 @@ public class MessagesRepositoryJdbcImpl implements MessagesRepository {
                 if (keys.next()) {
                     message.setId(keys.getLong(1));
                 }
+            }
+        } catch (SQLException ex) {
+            System.err.println(ex);
+        }
+    }
+
+    @Override
+    public void update(Message message) throws NotUpdatedEntityException {
+        try (Connection connection = dataSource.getConnection()) {
+            String sql;
+            sql = """
+                  UPDATE
+                      MESSAGES SET author=?, room=?, message=?, date=? WHERE id=?
+                  """;
+            PreparedStatement pst = connection.prepareStatement(sql);
+            if (message.getAuthor() != null) {
+                pst.setLong(1, message.getAuthor().getId());
+            }
+            if (message.getRoom() != null) {
+                pst.setLong(2, message.getRoom().getId());
+            }
+            pst.setString(3, message.getText());
+            if (message.getDateTime() != null) {
+                pst.setTimestamp(4, Timestamp.valueOf(message.getDateTime()));
+            } else {
+                pst.setTimestamp(4, null);
+            }
+            pst.setLong(5, (long) message.getId());
+            if (pst.executeUpdate() == 0) {
+                throw new NotUpdatedEntityException("failed to update message with id :" + message.getId());
             }
         } catch (SQLException ex) {
             System.err.println(ex);
