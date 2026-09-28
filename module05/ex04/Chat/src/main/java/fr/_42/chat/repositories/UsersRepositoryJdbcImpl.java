@@ -46,12 +46,10 @@ public class UsersRepositoryJdbcImpl implements UsersRepository {
             String sql = """
                 WITH page_users AS (
                     SELECT *
-                    FROM users LIMIT ? OFFSET ?
-                ),
-                owned_rooms AS (
-                    SELECT * FROM rooms JOIN page_users ON page_users.id = rooms.owner
+                    FROM users
+                    ORDER BY id LIMIT ? OFFSET ?
                 )
-                SELECT * FROM owned_rooms ;
+                SELECT * FROM page_users;
             """;
             PreparedStatement pst = connection.prepareStatement(sql);
             pst.setLong(1, size);
@@ -61,7 +59,6 @@ public class UsersRepositoryJdbcImpl implements UsersRepository {
             String login;
             String password;
             while (resultSet.next()) {
-                // System.out.println(resultSet.getBlob("name"));
                 id = resultSet.getLong("id");
                 login = resultSet.getString("login");
                 password = resultSet.getString("password");
