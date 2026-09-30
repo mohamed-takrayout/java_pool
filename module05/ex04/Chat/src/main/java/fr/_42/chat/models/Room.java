@@ -10,6 +10,10 @@ public class Room {
     private User owner;
     private List<Message> messages;
 
+    public Room() {
+
+    }
+
     public Room(Long id) {
         this.id = id;
     }
@@ -20,7 +24,6 @@ public class Room {
         this.name = name;
         this.owner = owner;
     }
-
 
     public Long getId() {
         return id;
