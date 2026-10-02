@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS products(
+    id INT IDENTITY PRIMARY KEY,
+    name VARCHAR NOT NULL,
+    price INT NOT NULL
+);
