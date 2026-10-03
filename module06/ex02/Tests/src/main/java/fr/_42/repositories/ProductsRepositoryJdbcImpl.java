@@ -30,7 +30,7 @@ public class ProductsRepositoryJdbcImpl implements ProductsRepository {
             while (resultSet.next()) {
                 Long id = resultSet.getLong("id");
                 String name = resultSet.getString("name");
-                int price = resultSet.getInt("price");
+                long price = resultSet.getLong("price");
                 Product pr = new Product(id, name, price);
                 productsList.add(pr);
             }
@@ -42,7 +42,7 @@ public class ProductsRepositoryJdbcImpl implements ProductsRepository {
 
     @Override
     public Optional<Product> findById(Long id) {
-        Product product = null;
+        Product product = new Product();
         String sql = "select * from products where id=?";
 
         try (Connection conn = dataSource.getConnection()) {
@@ -50,31 +50,52 @@ public class ProductsRepositoryJdbcImpl implements ProductsRepository {
             pst.setLong(1, id);
             ResultSet resultSet = pst.executeQuery();
             resultSet.next();
-            if (resultSet != null) {
-                product = new Product();
-                product.setId(resultSet.getLong("id"));
-                product.setName(resultSet.getString("name"));
-                product.setPrice(resultSet.getInt("price"));
-            }
+            product.setId(resultSet.getLong("id"));
+            product.setName(resultSet.getString("name"));
+            product.setPrice(resultSet.getLong("price"));
+            return Optional.of(product);
         } catch (SQLException e) {
-            e.printStackTrace();
+            return Optional.empty();
         }
-        return Optional.of(product);
     }
 
     @Override
     public void update(Product product) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        String sql = "UPDATE products SET name=? , price=? WHERE id=?";
+        try (Connection conn = dataSource.getConnection()) {
+            PreparedStatement pst = conn.prepareStatement(sql);
+            pst.setString(1, product.getName());
+            pst.setLong(2, product.getPrice());
+            pst.setLong(3, product.getId());
+            pst.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void save(Product product) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        String sql = "INSERT INTO products (name, price) VALUES (?,?)";
+        try (Connection conn = dataSource.getConnection()) {
+            PreparedStatement pst = conn.prepareStatement(sql);
+            pst.setString(1, product.getName());
+            pst.setLong(2, product.getPrice());
+            pst.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void delete(Long id) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        String sql = "DELETE FROM products WHERE id=?";
+        try (Connection conn = dataSource.getConnection()) {
+            PreparedStatement pst = conn.prepareStatement(sql);
+            pst.setLong(1, id);
+            pst.executeQuery();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
 }

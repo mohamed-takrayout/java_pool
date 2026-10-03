@@ -48,6 +48,11 @@ public class Product {
     }
 
     @Override
+    public String toString() {
+        return "Product [id=" + id + ", name=" + name + ", price=" + price + "]";
+    }
+
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -59,7 +64,7 @@ public class Product {
             return false;
         }
         final Product other = (Product) obj;
-        if (Objects.equals(this.id, other.getId())) {
+        if (!Objects.equals(this.id, other.getId())) {
             return false;
         }
         if (this.price != other.price) {
