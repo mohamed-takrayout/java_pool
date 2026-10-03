@@ -1,17 +1,16 @@
 package fr._42.repositories;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
-import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;
-import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType;
-
-import static org.junit.jupiter.api.Assertions.*;
-
-import javax.sql.DataSource;
 import java.sql.SQLException;
 
+import javax.sql.DataSource;
 
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.fail;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseBuilder;
+import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType;
 
 public class EmbeddedDataSourceTest {
 
@@ -31,9 +30,9 @@ public class EmbeddedDataSourceTest {
 	@DisplayName("test get connection method retrieved with EmbeddedDataBaseBuilder against null return")
 	public void testGetConnection(){
 		try{
-			assertNotNull(ds);
-		} catch(Exception e){
-			e.printStackTrace();
+			assertNotNull(ds.getConnection());
+		} catch(SQLException e){
+			fail(e.toString());
 		}
 	}
 
