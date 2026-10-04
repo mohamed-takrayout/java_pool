@@ -4,7 +4,7 @@ import java.util.Objects;
 
 public class Product {
 
-    private Long id;
+    private Long identifier;
     private String name;
     private long price;
 
@@ -13,17 +13,17 @@ public class Product {
     }
 
     public Product(Long id, String name, long price) {
-        this.id = id;
+        this.identifier = id;
         this.name = name;
         this.price = price;
     }
 
-    public Long getId() {
-        return id;
+    public Long getIdentifier() {
+        return identifier;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setIdentifier(Long id) {
+        this.identifier = id;
     }
 
     public String getName() {
@@ -44,12 +44,12 @@ public class Product {
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.id, this.name, this.price);
+        return Objects.hash(this.identifier, this.name, this.price);
     }
 
     @Override
     public String toString() {
-        return "Product [id=" + id + ", name=" + name + ", price=" + price + "]";
+        return "Product [id=" + identifier + ", name=" + name + ", price=" + price + "]";
     }
 
     @Override
@@ -64,7 +64,7 @@ public class Product {
             return false;
         }
         final Product other = (Product) obj;
-        if (!Objects.equals(this.id, other.getId())) {
+        if (!Objects.equals(this.identifier, other.getIdentifier())) {
             return false;
         }
         if (this.price != other.price) {

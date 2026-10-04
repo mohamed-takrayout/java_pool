@@ -2,12 +2,11 @@ package fr._42.repositories;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
 
 import org.junit.jupiter.api.AfterEach;
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.fail;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -54,6 +53,7 @@ public class ProductsRepositoryJdbcImplTest {
     }
 
     @Test
+    @DisplayName("Test connection from data source against null")
     public void getConnectionTest() {
         try {
             assertNotNull(dataSource.getConnection());
@@ -64,47 +64,41 @@ public class ProductsRepositoryJdbcImplTest {
     @Test
     @DisplayName("Test findAllProducts against EXPECTED_FIND_ALL_PRODUCTS successfully ")
     public void testFindAllProductsSuccessfully() {
-        assertArrayEquals(productsRepo.findAll().toArray(), EXPECTED_FIND_ALL_PRODUCTS.toArray());
+        assertEquals(EXPECTED_FIND_ALL_PRODUCTS, productsRepo.findAll());
     }
 
     @ParameterizedTest
     @ValueSource(longs = {1L})
-    @DisplayName("test findById 1 successfully")
+    @DisplayName("test findById to fetch an existing record successfully")
     public void testFindProductByIdSuccessfully(Long id) {
-        assertEquals(EXPECTED_FIND_BY_ID_PRODUCT, productsRepo.findById(id).orElse(null));
+        assertEquals(Optional.of(EXPECTED_FIND_BY_ID_PRODUCT), productsRepo.findById(id));
     }
 
     @Test
-    @DisplayName("update  product with new one")
+    @DisplayName("update product data with new data successfully")
     public void testUpdateExistingProductSuccessfully() {
-        try {
-            productsRepo.update(EXPECTED_UPDATED_PRODUCT);
-            assertEquals(EXPECTED_UPDATED_PRODUCT, productsRepo.findById(EXPECTED_UPDATED_PRODUCT.getId()).orElse(null));
-        } catch (Exception e) {
-            fail("Could not update an existing product");
-        }
+        productsRepo.update(EXPECTED_UPDATED_PRODUCT);
+        assertEquals(Optional.of(EXPECTED_UPDATED_PRODUCT), productsRepo.findById(EXPECTED_UPDATED_PRODUCT.getIdentifier()));
     }
 
     @Test
-    @DisplayName("update non existing product")
+    @DisplayName("update non existing product and it should be fail")
     public void testUpdateNonExistingProductSuccessfully() {
-        try {
-            productsRepo.update(new Product(100L, "product 100", 100L));
-        } catch (Exception e) {
-            // success("Could not update an existing product");
-        }
-        assertEquals(null, productsRepo.findById(100L).orElse(null));
+        productsRepo.update(new Product(100L, "product 100", 100L));
+        assertEquals(Optional.empty(), productsRepo.findById(100L));
     }
 
     @Test
-    void testSaveNewRecordToDB() {
+    @DisplayName("test adding new record to DB successfully")
+    public void testSaveNewRecordToDB() {
         productsRepo.save(new Product(null, EXPECTED_SAVE_PRODUCT.getName(), EXPECTED_SAVE_PRODUCT.getPrice()));
-        assertEquals(EXPECTED_SAVE_PRODUCT, productsRepo.findById(7L).orElse(null));
+        assertEquals(Optional.of(EXPECTED_SAVE_PRODUCT), productsRepo.findById(7L));
     }
 
     @Test
-    void testDeleteRecordFromDb() {
+    @DisplayName("test delete of a record from db successfully")
+    public void testDeleteRecordFromDb() {
         productsRepo.delete(2L);
-        assertEquals(null, productsRepo.findById(2L).orElse(null));
+        assertEquals(Optional.empty(), productsRepo.findById(2L));
     }
 }

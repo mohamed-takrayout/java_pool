@@ -23,12 +23,12 @@ public class ProductsRepositoryJdbcImpl implements ProductsRepository {
     @Override
     public List<Product> findAll() {
         List<Product> productsList = new ArrayList<>();
-        String sql = "select * from products;";
+        String sql = "SELECT * FROM product";
         try (Connection connection = dataSource.getConnection()) {
             PreparedStatement pst = connection.prepareStatement(sql);
             ResultSet resultSet = pst.executeQuery();
             while (resultSet.next()) {
-                Long id = resultSet.getLong("id");
+                Long id = resultSet.getLong("identifier");
                 String name = resultSet.getString("name");
                 long price = resultSet.getLong("price");
                 Product pr = new Product(id, name, price);
@@ -43,30 +43,30 @@ public class ProductsRepositoryJdbcImpl implements ProductsRepository {
     @Override
     public Optional<Product> findById(Long id) {
         Product product = new Product();
-        String sql = "select * from products where id=?";
+        String sql = "SELECT * FROM product WHERE identifier=?";
 
         try (Connection conn = dataSource.getConnection()) {
             PreparedStatement pst = conn.prepareStatement(sql);
             pst.setLong(1, id);
             ResultSet resultSet = pst.executeQuery();
             resultSet.next();
-            product.setId(resultSet.getLong("id"));
+            product.setIdentifier(resultSet.getLong("identifier"));
             product.setName(resultSet.getString("name"));
             product.setPrice(resultSet.getLong("price"));
             return Optional.of(product);
-        } catch (SQLException e) {
+        } catch (SQLException ignore) {
             return Optional.empty();
         }
     }
 
     @Override
     public void update(Product product) {
-        String sql = "UPDATE products SET name=? , price=? WHERE id=?";
+        String sql = "UPDATE product SET name=? , price=? WHERE identifier=?";
         try (Connection conn = dataSource.getConnection()) {
             PreparedStatement pst = conn.prepareStatement(sql);
             pst.setString(1, product.getName());
             pst.setLong(2, product.getPrice());
-            pst.setLong(3, product.getId());
+            pst.setLong(3, product.getIdentifier());
             pst.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -75,7 +75,7 @@ public class ProductsRepositoryJdbcImpl implements ProductsRepository {
 
     @Override
     public void save(Product product) {
-        String sql = "INSERT INTO products (name, price) VALUES (?,?)";
+        String sql = "INSERT INTO product (name, price) VALUES (?,?)";
         try (Connection conn = dataSource.getConnection()) {
             PreparedStatement pst = conn.prepareStatement(sql);
             pst.setString(1, product.getName());
@@ -88,11 +88,11 @@ public class ProductsRepositoryJdbcImpl implements ProductsRepository {
 
     @Override
     public void delete(Long id) {
-        String sql = "DELETE FROM products WHERE id=?";
+        String sql = "DELETE FROM product WHERE identifier=?";
         try (Connection conn = dataSource.getConnection()) {
             PreparedStatement pst = conn.prepareStatement(sql);
             pst.setLong(1, id);
-            pst.executeQuery();
+            pst.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
         }
