@@ -9,7 +9,6 @@ public class Product {
     private long price;
 
     public Product() {
-
     }
 
     public Product(Long id, String name, long price) {

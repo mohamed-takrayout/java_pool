@@ -10,7 +10,6 @@ public class User {
     private boolean isAuthenticated;
 
     public User() {
-
     }
 
     public User(Long identifier, String login, String password, boolean isAuthenticated) {

@@ -31,7 +31,6 @@ public class UsersServiceImplTest {
     void authenticatesWithCorrectPasswordAndUpdatesUser() {
         User user = new User(1L, "alvares", "passwd", false);
         when(usersRepositoryMock.findByLogin("alvares")).thenReturn(user);
-
         assertTrue(usersService.authenticate("alvares", "passwd"));
         assertTrue(user.getIsAuthenticated());
         verify(usersRepositoryMock, times(1)).update(user);
@@ -49,7 +48,6 @@ public class UsersServiceImplTest {
     void returnsFalseAndDoesNotUpdateForIncorrectPassword() {
         User user = new User(1L, "alvares", "passwd", false);
         when(usersRepositoryMock.findByLogin("alvares")).thenReturn(user);
-
         assertFalse(usersService.authenticate("alvares", "wrongpasswd"));
         assertFalse(user.getIsAuthenticated());
         verify(usersRepositoryMock, never()).update(user);

@@ -42,5 +42,4 @@ public class NumberWorkerTest {
     public void digitsSum(int number, int sum) {
         assertEquals(sum, nbrWorker.digitsSum(number));
     }
-
 }

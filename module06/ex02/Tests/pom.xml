@@ -2,7 +2,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
     <groupId>fr._42</groupId>
-    <artifactId>numbers</artifactId>
+    <artifactId>tests</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
@@ -29,11 +29,4 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-    <!-- <build>
-        <plugins>
-            <plugin>
-
-            </plugin>
-        </plugins>
-    </build> -->
 </project>

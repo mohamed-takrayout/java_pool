@@ -9,7 +9,6 @@ public class Product {
     private long price;
 
     public Product() {
-
     }
 
     public Product(Long id, String name, long price) {
@@ -72,5 +71,4 @@ public class Product {
         }
         return Objects.equals(this.name, other.name);
     }
-
 }

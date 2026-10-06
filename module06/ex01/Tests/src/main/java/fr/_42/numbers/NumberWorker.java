@@ -3,7 +3,6 @@ package fr._42.numbers;
 public class NumberWorker {
 
     public NumberWorker() {
-
     }
 
     public boolean isPrime(int number) {
@@ -39,5 +38,4 @@ public class NumberWorker {
             super(message);
         }
     }
-
 }

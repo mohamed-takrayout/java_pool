@@ -14,27 +14,25 @@ import org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType;
 
 public class EmbeddedDataSourceTest {
 
-	DataSource ds;
+    DataSource ds;
 
-	@BeforeEach
-	public void init(){
-		ds = new EmbeddedDatabaseBuilder()
-				.setType(EmbeddedDatabaseType.HSQL)
-				.setScriptEncoding("UTF-8")
-				.addScript("schema.sql")
-				.addScript("data.sql")
-				.build();
-	}
+    @BeforeEach
+    public void init() {
+        ds = new EmbeddedDatabaseBuilder()
+                .setType(EmbeddedDatabaseType.HSQL)
+                .setScriptEncoding("UTF-8")
+                .addScript("schema.sql")
+                .addScript("data.sql")
+                .build();
+    }
 
-	@Test
-	@DisplayName("test get connection method retrieved with EmbeddedDataBaseBuilder against null return")
-	public void testGetConnection(){
-		try{
-			assertNotNull(ds.getConnection());
-		} catch(SQLException e){
-			fail(e.toString());
-		}
-	}
-
-
+    @Test
+    @DisplayName("test get connection method retrieved with EmbeddedDataBaseBuilder against null return")
+    public void testGetConnection() {
+        try {
+            assertNotNull(ds.getConnection());
+        } catch (SQLException e) {
+            fail(e.toString());
+        }
+    }
 }
