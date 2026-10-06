@@ -6,52 +6,52 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.mockito.ArgumentMatchers.any;
-import org.mockito.Mock;
-import org.mockito.Mockito;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import fr._42.exceptions.EntityNotFoundException;
 import fr._42.models.User;
 import fr._42.repositories.UsersRepository;
-import fr._42.services.UsersServiceImpl;
 
 public class UsersServiceImplTest {
 
-    private UsersRepository usersRepository;
-
+    private UsersRepository usersRepositoryMock;
     private UsersServiceImpl usersService;
 
     @BeforeEach
-    void setUp() {
-        usersRepository = mock(UsersRepository.class);
-        usersService = new UsersServiceImpl(usersRepository);
+    public void init() {
+        usersRepositoryMock = mock(UsersRepository.class);
+        usersService = new UsersServiceImpl(usersRepositoryMock);
     }
 
     @Test
     void authenticatesWithCorrectPasswordAndUpdatesUser() {
         User user = new User(1L, "alvares", "passwd", false);
-        when(usersRepository.findByLogin("alvares")).thenReturn(user);
+        when(usersRepositoryMock.findByLogin("alvares")).thenReturn(user);
 
         assertTrue(usersService.authenticate("alvares", "passwd"));
         assertTrue(user.getIsAuthenticated());
-        verify(usersRepository, times(1)).update(user);
+        verify(usersRepositoryMock, times(1)).update(user);
     }
 
     @Test
     void propagatesNotFoundForIncorrectLogin() {
-        when(usersRepository.findByLogin("unknown"))
+        when(usersRepositoryMock.findByLogin("unknown"))
                 .thenThrow(new EntityNotFoundException("User not found"));
         assertThrows(EntityNotFoundException.class, () -> usersService.authenticate("unknown", "passwd"));
-        verify(usersRepository, never()).update(any(User.class));
+        verify(usersRepositoryMock, never()).update(any(User.class));
     }
 
     @Test
     void returnsFalseAndDoesNotUpdateForIncorrectPassword() {
         User user = new User(1L, "alvares", "passwd", false);
-        when(usersRepository.findByLogin("alvares")).thenReturn(user);
+        when(usersRepositoryMock.findByLogin("alvares")).thenReturn(user);
 
         assertFalse(usersService.authenticate("alvares", "wrongpasswd"));
         assertFalse(user.getIsAuthenticated());
-        verify(usersRepository, never()).update(user);
+        verify(usersRepositoryMock, never()).update(user);
     }
 }
