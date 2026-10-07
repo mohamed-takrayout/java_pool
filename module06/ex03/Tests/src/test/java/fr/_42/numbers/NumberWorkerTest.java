@@ -31,9 +31,7 @@ public class NumberWorkerTest {
     @ValueSource(ints = {0, 1, -11})
     @DisplayName("Test is number prime for incorrect numbers")
     public void isPrimeForIncorrectNumbers(int number) {
-        assertThrows(NumberWorker.IllegalNumberException.class, () -> {
-            nbrWorker.isPrime(number);
-        });
+        assertThrows(NumberWorker.IllegalNumberException.class, () -> nbrWorker.isPrime(number));
     }
 
     @ParameterizedTest

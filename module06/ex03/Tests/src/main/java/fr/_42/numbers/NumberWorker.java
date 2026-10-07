@@ -38,5 +38,4 @@ public class NumberWorker {
             super(message);
         }
     }
-
 }

@@ -71,5 +71,4 @@ public class Product {
         }
         return Objects.equals(this.name, other.name);
     }
-
 }
