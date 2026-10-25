@@ -1,0 +1,54 @@
+package fr._42.annotations;
+
+import java.io.IOException;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.util.Set;
+
+import javax.annotation.processing.AbstractProcessor;
+import javax.annotation.processing.Filer;
+import javax.annotation.processing.RoundEnvironment;
+import javax.annotation.processing.SupportedAnnotationTypes;
+import javax.annotation.processing.SupportedSourceVersion;
+import javax.lang.model.SourceVersion;
+import javax.lang.model.element.Element;
+import javax.lang.model.element.TypeElement;
+import javax.tools.Diagnostic;
+import javax.tools.StandardLocation;
+
+@SupportedAnnotationTypes("fr._42.annotations.HtmlForm")
+@SupportedSourceVersion(SourceVersion.RELEASE_25)
+public final class HtmlProcessor extends AbstractProcessor {
+
+    @Override
+    public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment round) {
+        if (round.processingOver()) {
+            return false;
+        }
+        Filer filer = processingEnv.getFiler();
+        for (Element element : round.getElementsAnnotatedWith(HtmlForm.class)) {
+            HtmlForm form = element.getAnnotation(HtmlForm.class);
+            try (Writer out = new OutputStreamWriter(
+                    filer.createResource(StandardLocation.CLASS_OUTPUT, "", form.fileName(), element).openOutputStream(),
+                    StandardCharsets.UTF_8)) {
+                out.write("<form action = \"" + esc(form.action()) + "\" method = \"" + esc(form.method()) + "\">\n");
+                for (Element field : element.getEnclosedElements()) {
+                    HtmlInput input = field.getAnnotation(HtmlInput.class);
+                    if (input != null) {
+                        out.write("<input type = \"" + esc(input.type()) + "\" name = \"" + esc(input.name())
+                                + "\" placeholder = \"" + esc(input.placeholder()) + "\">\n");
+                    }
+                }
+                out.write("<input type = \"submit\" value = \"Send\">\n</form>\n");
+            } catch (IOException e) {
+                processingEnv.getMessager().printMessage(Diagnostic.Kind.ERROR, e.getMessage(), element);
+            }
+        }
+        return true;
+    }
+
+    private static String esc(String value) {
+        return value.replace("&", "&amp;").replace("\"", "&quot;").replace("<", "&lt;").replace(">", "&gt;");
+    }
+}
