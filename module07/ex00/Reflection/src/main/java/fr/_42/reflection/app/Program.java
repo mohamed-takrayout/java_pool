@@ -1,36 +1,76 @@
-package fr._42.reflection;
+package fr._42.reflection.app;
 
+import java.io.IOException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.net.URL;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
-import java.util.List;
+import java.util.Enumeration;
+import java.util.HashSet;
 import java.util.Scanner;
+import java.util.Set;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 
-import fr._42.reflection.classes.Car;
-import fr._42.reflection.classes.User;
+public class Program {
 
-public final class Main {
-
-    private static final List<Class<?>> CLASSES = List.of(User.class, Car.class);
     private static final Scanner INPUT = new Scanner(System.in);
 
-    private Main() {
+    public static void main(String[] args) {
+        Set<Class<?>> classes;
+        System.out.println("Classes:");
+        String packageName = "fr._42.reflection.classes";
+        try (INPUT) {
+            classes = getClassesInPackage(packageName);
+            classes.forEach(c -> System.out.println(c.getSimpleName()));
+            System.out.println("---------------------\nEnter class name:");
+            String name = INPUT.nextLine().trim();
+            Class<?> type = classes.stream().filter(c -> c.getSimpleName().equals(name)).findFirst()
+                    .orElseThrow(() -> new IllegalArgumentException("Unknown class: " + name));
+            try {
+                run(type);
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                System.err.println("Operation failed: " + e.getMessage());
+            }
+        } catch (IOException ex) {
+            ex.printStackTrace();
+        } catch (ClassNotFoundException ex) {
+            System.getLogger(Program.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
     }
 
-    public static void main(String[] args) {
-        System.out.println("Classes:");
-        CLASSES.forEach(c -> System.out.println(c.getSimpleName()));
-        System.out.println("---------------------\nEnter class name:");
-        String name = INPUT.nextLine().trim();
-        Class<?> type = CLASSES.stream().filter(c -> c.getSimpleName().equals(name)).findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Unknown class: " + name));
-        try {
-            run(type);
-        } catch (ReflectiveOperationException | RuntimeException e) {
-            System.err.println("Operation failed: " + e.getMessage());
+    public static Set<Class<?>> getClassesInPackage(String packageName) throws IOException, ClassNotFoundException {
+        Set<Class<?>> classes = new HashSet<>();
+        String packagePath = packageName.replace('.', '/');
+        ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+        Enumeration<URL> resources = classLoader.getResources(packagePath);
+
+        while (resources.hasMoreElements()) {
+            URL resource = resources.nextElement();
+            String protocol = resource.getProtocol();
+            if (!"jar".equals(protocol)) {
+                continue;
+            }
+            String resourcePath = resource.getPath();
+            String jarPath = resourcePath.substring("file:".length(), resource.getPath().indexOf("!"));
+            jarPath = URLDecoder.decode(jarPath, StandardCharsets.UTF_8);
+            try (JarFile jar = new JarFile(jarPath)) {
+                Enumeration<JarEntry> entries = jar.entries();
+                while (entries.hasMoreElements()) {
+                    JarEntry entry = entries.nextElement();
+                    String entryName = entry.getName();
+                    if (entryName.startsWith(packagePath) && entryName.endsWith(".class") && !entry.isDirectory()) {
+                        String className = entryName.replace('/', '.').substring(0, entryName.length() - ".class".length());
+                        classes.add(Class.forName(className));
+                    }
+                }
+            }
         }
+        return classes;
     }
 
     private static void run(Class<?> type) throws ReflectiveOperationException {

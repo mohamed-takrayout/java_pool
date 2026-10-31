@@ -1,4 +1,4 @@
-package fr._42.reflection;
+package fr._42.reflection.app;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -51,7 +51,7 @@ class ReflectionTest {
 
     @Test
     void privateParserConvertsSupportedTypes() throws Exception {
-        Method parse = Main.class.getDeclaredMethod("parse", String.class, Class.class);
+        Method parse = Program.class.getDeclaredMethod("parse", String.class, Class.class);
         parse.setAccessible(true);
 
         assertEquals("text", parse.invoke(null, "text", String.class));
@@ -64,7 +64,7 @@ class ReflectionTest {
 
     @Test
     void privateParserRejectsUnsupportedTypes() throws Exception {
-        Method parse = Main.class.getDeclaredMethod("parse", String.class, Class.class);
+        Method parse = Program.class.getDeclaredMethod("parse", String.class, Class.class);
         parse.setAccessible(true);
 
         InvocationTargetException exception = assertThrows(InvocationTargetException.class,
@@ -73,9 +73,9 @@ class ReflectionTest {
     }
 
     @Test
-    void privateMainConstructorCanBeInvokedReflectively() throws Exception {
-        Constructor<Main> constructor = Main.class.getDeclaredConstructor();
+    void privateProgramConstructorCanBeInvokedReflectively() throws Exception {
+        Constructor<Program> constructor = Program.class.getDeclaredConstructor();
         constructor.setAccessible(true);
-        assertTrue(constructor.newInstance() instanceof Main);
+        assertTrue(constructor.newInstance() instanceof Program);
     }
 }
