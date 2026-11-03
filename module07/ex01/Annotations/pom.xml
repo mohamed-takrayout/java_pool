@@ -4,9 +4,10 @@
     <artifactId>annotations</artifactId>
     <version>1.0</version>
     <properties>
-        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.12.2</junit.version>
+        <auto-service.version>1.1.1</auto-service.version>
     </properties>
     <dependencies>
         <dependency>
@@ -15,45 +16,55 @@
             <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
+        <!-- Auto-service: generates META-INF/services automatically -->
+        <!-- <dependency>
+            <groupId>com.google.auto.service</groupId>
+            <artifactId>auto-service</artifactId>
+            <version>${auto-service.version}</version>
+            <scope>provided</scope>
+        </dependency> -->
     </dependencies>
     <build>
         <plugins>
             <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.14.0</version>
-                <configuration>
-                    <proc>none</proc>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-antrun-plugin</artifactId>
-                <version>3.1.0</version>
                 <executions>
+                    <!-- PHASE 1: compile with processing OFF, so HtmlProcessor
+                    and its dependencies exist in target/classes -->
                     <execution>
-                        <phase>
-                            <?m2e execute onConfiguration,onIncremental?>generate-resources</phase>
+                        <id>compile-processor</id>
+                        <phase>generate-sources</phase>
                         <goals>
-                            <goal>run</goal>
+                            <goal>compile</goal>
                         </goals>
                         <configuration>
-                            <target>
-                                <mkdir dir="${project.build.outputDirectory}"/>
-                                <echo file="${project.build.outputDirectory}/user_form.html"><![CDATA[<form action = "/users" method = "post">
-<input type = "text" name = "first_name" placeholder = "Enter First Name">
-<input type = "text" name = "last_name" placeholder = "Enter Last Name">
-<input type = "password" name = "password" placeholder = "Enter Password">
-<input type = "submit" value = "Send">
-</form>]]></echo>
-                            </target>
+                            <proc>none</proc>
+                        </configuration>
+                    </execution>
+
+                    <!-- PHASE 2: recompile with HtmlProcessor active.
+                    Self-reference (same GAV as the project) makes the
+                    plugin load the processor from target/classes. -->
+                    <execution>
+                        <id>default-compile</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <configuration>
+                            <useIncrementalCompilation>false</useIncrementalCompilation>
+                            <annotationProcessorPaths>
+                                <path>
+                                    <groupId>fr._42</groupId>
+                                    <artifactId>annotations</artifactId>
+                                    <version>${project.version}</version>
+                                </path>
+                            </annotationProcessorPaths>
                         </configuration>
                     </execution>
                 </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.3</version>
             </plugin>
         </plugins>
     </build>

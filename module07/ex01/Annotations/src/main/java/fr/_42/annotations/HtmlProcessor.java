@@ -10,15 +10,16 @@ import javax.annotation.processing.AbstractProcessor;
 import javax.annotation.processing.Filer;
 import javax.annotation.processing.RoundEnvironment;
 import javax.annotation.processing.SupportedAnnotationTypes;
-import javax.annotation.processing.SupportedSourceVersion;
 import javax.lang.model.SourceVersion;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.TypeElement;
 import javax.tools.Diagnostic;
 import javax.tools.StandardLocation;
 
+// import com.google.auto.service.AutoService;
+
+// @AutoService(Processor.class)
 @SupportedAnnotationTypes("fr._42.annotations.HtmlForm")
-@SupportedSourceVersion(SourceVersion.RELEASE_25)
 public final class HtmlProcessor extends AbstractProcessor {
 
     @Override
@@ -26,8 +27,8 @@ public final class HtmlProcessor extends AbstractProcessor {
         if (round.processingOver()) {
             return false;
         }
-        Filer filer = processingEnv.getFiler();
         for (Element element : round.getElementsAnnotatedWith(HtmlForm.class)) {
+            Filer filer = processingEnv.getFiler();
             HtmlForm form = element.getAnnotation(HtmlForm.class);
             try (Writer out = new OutputStreamWriter(
                     filer.createResource(StandardLocation.CLASS_OUTPUT, "", form.fileName(), element).openOutputStream(),
@@ -50,5 +51,10 @@ public final class HtmlProcessor extends AbstractProcessor {
 
     private static String esc(String value) {
         return value.replace("&", "&amp;").replace("\"", "&quot;").replace("<", "&lt;").replace(">", "&gt;");
+    }
+
+    @Override
+    public SourceVersion getSupportedSourceVersion() {
+        return SourceVersion.latest();
     }
 }
