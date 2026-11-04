@@ -1,71 +1,36 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>fr._42</groupId>
     <artifactId>annotations</artifactId>
-    <version>1.0</version>
-    <properties>
-        <maven.compiler.release>17</maven.compiler.release>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <junit.version>5.12.2</junit.version>
-        <auto-service.version>1.1.1</auto-service.version>
-    </properties>
+    <packaging>jar</packaging>
+
+    <parent>
+        <groupId>fr._42</groupId>
+        <artifactId>annotations-parent</artifactId>
+        <version>1.0</version>
+    </parent>
     <dependencies>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
-        <!-- Auto-service: generates META-INF/services automatically -->
-        <!-- <dependency>
-            <groupId>com.google.auto.service</groupId>
-            <artifactId>auto-service</artifactId>
-            <version>${auto-service.version}</version>
-            <scope>provided</scope>
-        </dependency> -->
     </dependencies>
     <build>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.14.0</version>
-                <executions>
-                    <!-- PHASE 1: compile with processing OFF, so HtmlProcessor
-                    and its dependencies exist in target/classes -->
-                    <execution>
-                        <id>compile-processor</id>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>compile</goal>
-                        </goals>
-                        <configuration>
-                            <proc>none</proc>
-                        </configuration>
-                    </execution>
-
-                    <!-- PHASE 2: recompile with HtmlProcessor active.
-                    Self-reference (same GAV as the project) makes the
-                    plugin load the processor from target/classes. -->
-                    <execution>
-                        <id>default-compile</id>
-                        <phase>compile</phase>
-                        <goals>
-                            <goal>compile</goal>
-                        </goals>
-                        <configuration>
-                            <useIncrementalCompilation>false</useIncrementalCompilation>
-                            <annotationProcessorPaths>
-                                <path>
-                                    <groupId>fr._42</groupId>
-                                    <artifactId>annotations</artifactId>
-                                    <version>${project.version}</version>
-                                </path>
-                            </annotationProcessorPaths>
-                        </configuration>
-                    </execution>
-                </executions>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>fr._42</groupId>
+                            <artifactId>processor</artifactId>
+                            <version>${project.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
             </plugin>
         </plugins>
     </build>
+
 </project>

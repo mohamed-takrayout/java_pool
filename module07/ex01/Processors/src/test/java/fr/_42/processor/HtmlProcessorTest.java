@@ -1,4 +1,4 @@
-package fr._42.annotations;
+package fr._42.processors;
 
 import java.io.IOException;
 import java.lang.reflect.Method;

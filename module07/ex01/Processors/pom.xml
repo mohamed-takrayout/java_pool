@@ -1,0 +1,51 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>fr._42</groupId>
+        <artifactId>annotations-parent</artifactId>
+        <version>1.0</version>
+    </parent>
+
+    <artifactId>processor</artifactId>
+    <packaging>jar</packaging>
+
+    <dependencies>
+        <!-- Needed both to compile HtmlProcessor and at runtime by javac -->
+        <dependency>
+            <groupId>fr._42</groupId>
+            <artifactId>annotations</artifactId>
+        </dependency>
+
+        <!-- @AutoService annotation; provided because it is not needed at runtime -->
+        <dependency>
+            <groupId>com.google.auto.service</groupId>
+            <artifactId>auto-service-annotations</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <!-- Run Google AutoService on this module's own compilation
+                    so META-INF/services/javax.annotation.processing.Processor
+                    is generated automatically. -->
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>com.google.auto.service</groupId>
+                            <artifactId>auto-service</artifactId>
+                            <version>${auto-service.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

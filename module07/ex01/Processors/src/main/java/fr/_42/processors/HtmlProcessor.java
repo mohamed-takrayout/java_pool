@@ -1,4 +1,4 @@
-package fr._42.annotations;
+package fr._42.processors;
 
 import java.io.IOException;
 import java.io.OutputStreamWriter;
@@ -8,6 +8,7 @@ import java.util.Set;
 
 import javax.annotation.processing.AbstractProcessor;
 import javax.annotation.processing.Filer;
+import javax.annotation.processing.Processor;
 import javax.annotation.processing.RoundEnvironment;
 import javax.annotation.processing.SupportedAnnotationTypes;
 import javax.lang.model.SourceVersion;
@@ -16,9 +17,12 @@ import javax.lang.model.element.TypeElement;
 import javax.tools.Diagnostic;
 import javax.tools.StandardLocation;
 
-// import com.google.auto.service.AutoService;
+import com.google.auto.service.AutoService;
 
-// @AutoService(Processor.class)
+import fr._42.annotations.HtmlForm;
+import fr._42.annotations.HtmlInput;
+
+@AutoService(Processor.class)
 @SupportedAnnotationTypes("fr._42.annotations.HtmlForm")
 public final class HtmlProcessor extends AbstractProcessor {
 
