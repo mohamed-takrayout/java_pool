@@ -1,4 +1,4 @@
-package fr._42.orm;
+package fr._42.orm.logic;
 
 import java.lang.reflect.Field;
 import java.sql.Connection;
@@ -81,13 +81,13 @@ public final class OrmManager {
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) {
                     return null;
-
                 }
                 try {
                     T object = type.getDeclaredConstructor().newInstance();
                     for (Field f : mapped(type)) {
                         f.setAccessible(true);
-                        f.set(object, rs.getObject(column(f)));
+                        Object raw = rs.getObject(column(f));
+                        f.set(object, convertValue(raw, f.getType()));
                     }
                     return object;
                 } catch (ReflectiveOperationException e) {
@@ -102,7 +102,6 @@ public final class OrmManager {
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
             for (int i = 0; i < values.length; i++) {
                 ps.setObject(i + 1, values[i]);
-
             }
             ps.executeUpdate();
         }
@@ -151,7 +150,18 @@ public final class OrmManager {
 
         }
         Class<?> t = f.getType();
-        String sql = t == String.class ? "VARCHAR(" + f.getAnnotation(OrmColumn.class).length() + ")" : t == Integer.class || t == int.class ? "INTEGER" : t == Long.class || t == long.class ? "BIGINT" : t == Double.class || t == double.class ? "DOUBLE PRECISION" : t == Boolean.class || t == boolean.class ? "BOOLEAN" : null;
+        String sql = null;
+        if (t == String.class) {
+            sql = "VARCHAR(" + f.getAnnotation(OrmColumn.class).length() + ")";
+        } else if (t == Integer.class || t == int.class) {
+            sql = "INTEGER";
+        } else if (t == Long.class || t == long.class) {
+            sql = "BIGINT";
+        } else if (t == Double.class || t == double.class) {
+            sql = "DOUBLE PRECISION";
+        } else if (t == Boolean.class || t == boolean.class) {
+            sql = "BOOLEAN";
+        }
         if (sql == null) {
             throw new IllegalArgumentException("Unsupported field: " + f);
 
@@ -166,6 +176,36 @@ public final class OrmManager {
         } catch (IllegalAccessException e) {
             throw new SQLException(e);
         }
+    }
+
+    private static Object convertValue(Object value, Class<?> targetType) {
+        if (value == null) {
+            return null;
+        }
+        if (targetType.isInstance(value)) {
+            return value;
+        }
+        if (value instanceof Number number) {
+            if (targetType == Integer.class || targetType == int.class) {
+                return number.intValue();
+            }
+            if (targetType == Long.class || targetType == long.class) {
+                return number.longValue();
+            }
+            if (targetType == Double.class || targetType == double.class) {
+                return number.doubleValue();
+            }
+            if (targetType == Float.class || targetType == float.class) {
+                return number.floatValue();
+            }
+            if (targetType == Short.class || targetType == short.class) {
+                return number.shortValue();
+            }
+            if (targetType == Byte.class || targetType == byte.class) {
+                return number.byteValue();
+            }
+        }
+        return value;
     }
 
     private static String id(String value) {

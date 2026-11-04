@@ -1,4 +1,4 @@
-package fr._42.orm;
+package fr._42.orm.logic;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

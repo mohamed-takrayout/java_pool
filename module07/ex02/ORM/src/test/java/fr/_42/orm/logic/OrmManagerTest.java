@@ -1,14 +1,20 @@
-package fr._42.orm;
+package fr._42.orm.logic;
 
-import org.junit.jupiter.api.Test;
-
+import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
 
 class OrmManagerTest {
 
@@ -32,6 +38,23 @@ class OrmManagerTest {
         }
     }
 
+    @OrmEntity(table = "users_int_id")
+    static class UserIntId {
+
+        @OrmColumnId
+        private Integer id;
+        @OrmColumn(name = "name", length = 20)
+        private String name;
+
+        UserIntId() {
+        }
+
+        UserIntId(Integer id, String name) {
+            this.id = id;
+            this.name = name;
+        }
+    }
+
     private Connection connection() throws Exception {
         return DriverManager.getConnection("jdbc:h2:mem:" + System.nanoTime());
     }
@@ -40,11 +63,11 @@ class OrmManagerTest {
     void initializesSchemaAndSavesNonIdentifierFields() throws Exception {
         try (Connection connection = connection()) {
             OrmManager manager = new OrmManager(connection, User.class);
-            manager.save(new User(null, "Alice", 42));
+            manager.save(new User(null, "Alvares", 42));
 
-            var result = connection.createStatement().executeQuery("SELECT \"name\", \"age\" FROM \"users\"");
+            ResultSet result = connection.createStatement().executeQuery("SELECT \"name\", \"age\" FROM \"users\"");
             assertTrue(result.next());
-            assertEquals("Alice", result.getString("name"));
+            assertEquals("Alvares", result.getString("name"));
             assertEquals(42, result.getInt("age"));
         }
     }
@@ -53,14 +76,14 @@ class OrmManagerTest {
     void updateBindsNullValues() throws Exception {
         try (Connection connection = connection()) {
             OrmManager manager = new OrmManager(connection, User.class);
-            manager.save(new User(null, "Alice", 42));
-            var keys = connection.createStatement().executeQuery("SELECT \"id\" FROM \"users\"");
+            manager.save(new User(null, "Alvares", 42));
+            ResultSet keys = connection.createStatement().executeQuery("SELECT \"id\" FROM \"users\"");
             assertTrue(keys.next());
             long id = keys.getLong(1);
 
             manager.update(new User(id, null, null));
 
-            var result = connection.createStatement().executeQuery("SELECT \"name\", \"age\" FROM \"users\"");
+            ResultSet result = connection.createStatement().executeQuery("SELECT \"name\", \"age\" FROM \"users\"");
             assertTrue(result.next());
             assertNull(result.getString("name"));
             assertNull(result.getObject("age"));
@@ -71,8 +94,8 @@ class OrmManagerTest {
     void findsAndHydratesAnEntity() throws Exception {
         try (Connection connection = connection()) {
             OrmManager manager = new OrmManager(connection, User.class);
-            manager.save(new User(null, "Bob", 33));
-            var keys = connection.createStatement().executeQuery("SELECT \"id\" FROM \"users\"");
+            manager.save(new User(null, "Moha", 33));
+            ResultSet keys = connection.createStatement().executeQuery("SELECT \"id\" FROM \"users\"");
             assertTrue(keys.next());
             long id = keys.getLong(1);
 
@@ -80,8 +103,25 @@ class OrmManagerTest {
 
             assertNotNull(found);
             assertEquals(id, found.id);
-            assertEquals("Bob", found.name);
+            assertEquals("Moha", found.name);
             assertEquals(33, found.age);
+        }
+    }
+
+    @Test
+    void findsAndHydratesIntegerIdentifierEntity() throws Exception {
+        try (Connection connection = connection()) {
+            OrmManager manager = new OrmManager(connection, UserIntId.class);
+            manager.save(new UserIntId(null, "Moha"));
+            ResultSet keys = connection.createStatement().executeQuery("SELECT \"id\" FROM \"users_int_id\"");
+            assertTrue(keys.next());
+            long id = keys.getLong(1);
+
+            UserIntId found = manager.findById(id, UserIntId.class);
+
+            assertNotNull(found);
+            assertEquals((int) id, found.id);
+            assertEquals("Moha", found.name);
         }
     }
 
@@ -102,22 +142,22 @@ class OrmManagerTest {
         assertEquals("id", ((java.lang.reflect.Field) invokeStatic(
                 "idField", new Class<?>[]{Class.class}, User.class)).getName());
 
-        var nameField = User.class.getDeclaredField("name");
+        Field nameField = User.class.getDeclaredField("name");
         assertEquals("name", invokeStatic("column", new Class<?>[]{java.lang.reflect.Field.class}, nameField));
         assertEquals("\"name\" VARCHAR(20)", invokeStatic(
                 "columnDefinition", new Class<?>[]{java.lang.reflect.Field.class}, nameField));
         assertEquals("\"id\" BIGSERIAL PRIMARY KEY", invokeStatic(
                 "columnDefinition", new Class<?>[]{java.lang.reflect.Field.class},
                 User.class.getDeclaredField("id")));
-        assertEquals("Alice", invokeStatic("value",
+        assertEquals("Alvares", invokeStatic("value",
                 new Class<?>[]{java.lang.reflect.Field.class, Object.class}, nameField,
-                new User(1L, "Alice", 20)));
+                new User(1L, "Alvares", 20)));
         assertEquals("\"users\"", invokeStatic("id", new Class<?>[]{String.class}, "users"));
     }
 
     @Test
     void privateHelpersRejectInvalidInput() throws Exception {
-        var notEntity = new Object();
+        Object notEntity = new Object();
         assertInvocationCause(IllegalArgumentException.class, "checked",
                 new Class<?>[]{Object.class}, notEntity);
         assertInvocationCause(IllegalArgumentException.class, "table",
@@ -141,7 +181,7 @@ class OrmManagerTest {
             execute.invoke(manager, "INSERT INTO \"private_table\" (\"value\") VALUES (?)",
                     new Object[]{42});
 
-            var result = connection.createStatement().executeQuery(
+            ResultSet result = connection.createStatement().executeQuery(
                     "SELECT \"value\" FROM \"private_table\"");
             assertTrue(result.next());
             assertEquals(42, result.getInt(1));

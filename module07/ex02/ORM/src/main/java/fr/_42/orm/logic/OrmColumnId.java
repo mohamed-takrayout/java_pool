@@ -1,4 +1,4 @@
-package fr._42.orm;
+package fr._42.orm.logic;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -7,9 +7,5 @@ import java.lang.annotation.Target;
 
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.FIELD)
-public @interface OrmColumn {
-
-    String name();
-
-    int length() default 255;
+public @interface OrmColumnId {
 }
