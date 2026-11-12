@@ -5,7 +5,6 @@ import java.time.LocalDateTime;
 public class PrinterWithDateTimeImpl implements Printer {
 
     Renderer renderer;
-    LocalDateTime dateTime;
 
     public PrinterWithDateTimeImpl(Renderer renderer) {
         this.renderer = renderer;
