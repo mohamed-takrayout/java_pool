@@ -13,6 +13,6 @@ public class PrinterWithDateTimeImpl implements Printer {
 
     @Override
     public void print(String str) {
-        renderer.write(str + " " +LocalDateTime.now());
+        renderer.write(str + " " + LocalDateTime.now());
     }
 }
