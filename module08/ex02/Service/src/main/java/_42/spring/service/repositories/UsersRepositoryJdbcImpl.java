@@ -10,13 +10,19 @@ import java.util.Optional;
 
 import javax.sql.DataSource;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+
 import _42.spring.service.models.User;
 
+@Component
 public class UsersRepositoryJdbcImpl implements UsersRepository {
 
     DataSource dataSource;
 
-    public UsersRepositoryJdbcImpl(DataSource dataSource) {
+    @Autowired
+    public UsersRepositoryJdbcImpl(@Qualifier("driverManagerBean") DataSource dataSource) {
         this.dataSource = dataSource;
     }
 
