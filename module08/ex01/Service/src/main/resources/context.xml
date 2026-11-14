@@ -12,12 +12,14 @@
         <property name="url" value="${db.url}" />
         <property name="username" value="${db.user}" />
         <property name="password" value="${db.password}" />
+        <property name="driverClassName" value="${db.driver.name}" />
     </bean>
 
     <bean id="hikariDataSource" class="com.zaxxer.hikari.HikariDataSource">
         <property name="jdbcUrl" value="${db.url}" />
         <property name="username" value="${db.user}" />
         <property name="password" value="${db.password}" />
+        <property name="driverClassName" value="${db.driver.name}" />
     </bean>
 
 
