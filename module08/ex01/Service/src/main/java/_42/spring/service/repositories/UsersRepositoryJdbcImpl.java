@@ -80,7 +80,7 @@ public class UsersRepositoryJdbcImpl implements UsersRepository {
             }
         } catch (SQLException | User.MalformedEmailException ex) {
             System.err.println(ex.getMessage());
-            return null;
+            return List.of();
         }
         return list;
     }
@@ -107,7 +107,6 @@ public class UsersRepositoryJdbcImpl implements UsersRepository {
             statement.setString(1, user.getEmail());
             statement.setLong(2, user.getIdentifier());
             statement.executeUpdate();
-
         } catch (SQLException ex) {
             System.err.println(ex.getMessage());
         }
@@ -120,7 +119,7 @@ public class UsersRepositoryJdbcImpl implements UsersRepository {
         try (Connection conn = dataSource.getConnection()) {
             PreparedStatement pst = conn.prepareStatement(sql);
             pst.setLong(1, id);
-            pst.executeQuery();
+            pst.executeUpdate();
         } catch (SQLException ex) {
             System.err.println(ex.getMessage());
         }
