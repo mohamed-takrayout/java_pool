@@ -14,7 +14,7 @@ import _42.spring.service.services.UsersServiceImpl;
 @Configuration
 public class TestApplicationConfig {
 
-    @Bean(name = "driverManagerBean")
+    @Bean
     DataSource embeddedDatabase() {
         return new EmbeddedDatabaseBuilder()
                 .setType(EmbeddedDatabaseType.HSQL)
