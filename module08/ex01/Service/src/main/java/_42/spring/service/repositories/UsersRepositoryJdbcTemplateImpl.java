@@ -25,9 +25,8 @@ public class UsersRepositoryJdbcTemplateImpl implements UsersRepository {
     public Optional<User> findByEmail(String email) {
         Optional<User> user;
         String sql = "select * from users where email=?";
-        Object[] queriesData = new Object[]{email};
         try {
-            user = jdbcTemplate.query(sql, queriesData, new UserMapper()).stream().findFirst();
+            user = jdbcTemplate.query(sql, new UserMapper(), email).stream().findFirst();
             return user;
         } catch (DataAccessException e) {
             System.err.println(e.getMessage());
@@ -39,9 +38,8 @@ public class UsersRepositoryJdbcTemplateImpl implements UsersRepository {
     public User findById(Long id) {
         User user;
         String sql = "select * from users where identifier=?";
-        Object[] queriesData = new Object[]{id};
         try {
-            user = jdbcTemplate.query(sql, queriesData, new UserMapper()).getFirst();
+            user = jdbcTemplate.query(sql, new UserMapper(), id).getFirst();
             return user;
         } catch (DataAccessException e) {
             System.err.println(e.getMessage());
