@@ -35,16 +35,22 @@ public class Server {
                         writer.write("Hello from Server!\n");
                         writer.flush();
                         String command = reader.readLine();
-                        if (command.equalsIgnoreCase("signUp")) {
-                            writer.write("Enter username:\n");
-                            writer.flush();
-                            String name = reader.readLine();
-                            writer.write("Enter password:\n");
-                            writer.flush();
-                            String pass = reader.readLine();
+                        if (command != null && command.equalsIgnoreCase("signUp")) {
+                            String name;
+                            do {
+                                writer.write("Enter username:\n");
+                                writer.flush();
+                                name = reader.readLine();
+                            } while (name == null || name.isBlank());
+                            String password;
+                            do {
+                                writer.write("Enter password:\n");
+                                writer.flush();
+                                password = reader.readLine();
+                            } while (password == null || password.isBlank());
                             writer.write("Successful!\n");
                             writer.flush();
-                            usersService.signUp(name, pass);
+                            usersService.signUp(name, password);
                         }
                     }
                 }
