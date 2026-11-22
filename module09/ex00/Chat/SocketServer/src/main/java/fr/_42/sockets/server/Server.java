@@ -34,16 +34,18 @@ public class Server {
                     try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(client.getOutputStream()))) {
                         writer.write("Hello from Server!\n");
                         writer.flush();
-                        // String command = reader.readLine();
-                        writer.write("Enter username:\n");
-                        writer.flush();
-                        String name = reader.readLine();
-                        writer.write("Enter password:\n");
-                        writer.flush();
-                        String pass = reader.readLine();
-                        writer.write("Successful!\n");
-                        writer.flush();
-                        usersService.signUp(name, pass);
+                        String command = reader.readLine();
+                        if (command.equalsIgnoreCase("signUp")) {
+                            writer.write("Enter username:\n");
+                            writer.flush();
+                            String name = reader.readLine();
+                            writer.write("Enter password:\n");
+                            writer.flush();
+                            String pass = reader.readLine();
+                            writer.write("Successful!\n");
+                            writer.flush();
+                            usersService.signUp(name, pass);
+                        }
                     }
                 }
             }
