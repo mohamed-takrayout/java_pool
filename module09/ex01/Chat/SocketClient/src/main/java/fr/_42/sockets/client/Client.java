@@ -1,9 +1,7 @@
 package fr._42.sockets.client;
 
-import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.net.Socket;
 import java.util.Scanner;
@@ -11,41 +9,76 @@ import java.util.Scanner;
 public class Client {
 
     private final int PORT;
+    private Scanner reader;
+    private BufferedWriter writer;
+    private Socket clientSocket;
 
     public Client(int port) {
         this.PORT = port;
     }
 
     public void start() {
-        try (Socket clientSocket = new Socket("127.0.0.1", PORT)) {
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()))) {
-                try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(clientSocket.getOutputStream()))) {
-                    try (Scanner scanner = new Scanner(System.in)) {
-                        System.out.println(reader.readLine());
-                        String command = scanner.nextLine();
-                        writer.write(command + "\r");
-                        writer.flush();
-                        String name;
-                        do {
-                            System.out.println(reader.readLine());
-                            name = scanner.nextLine();
-                            writer.write(name + "\r");
-                            writer.flush();
-                        } while (name == null || name.isBlank());
-                        String password;
-                        do {
-                            System.out.println(reader.readLine());
-                            password = scanner.nextLine();
-                            writer.write(password + "\r");
-                            writer.flush();
-                        } while (password == null || password.isBlank());
-                        System.out.println(reader.readLine());
-                    }
-                }
-            }
+        try {
+            clientSocket = new Socket("127.0.0.1", PORT);
+            this.reader = new Scanner(clientSocket.getInputStream());
+            this.writer = new BufferedWriter(new OutputStreamWriter(clientSocket.getOutputStream()));
+            listen();
+            sendMessage();
         } catch (IOException e) {
             System.err.println(e.getMessage());
         }
+    }
 
+    public void sendMessage() {
+        try (Scanner scanner = new Scanner(System.in)) {
+            try {
+                while (true) {
+                    if (scanner.hasNext()) {
+                        String str = scanner.nextLine();
+                        if (str.equalsIgnoreCase("Exit")) {
+                            System.out.println("You have left the chat.");
+                            System.exit(0);
+                        }
+                        if (str.isBlank()) {
+                            continue;
+                        }
+                        if (clientSocket.isClosed()) {
+                            break;
+                        }
+                        writer.write(str + "\n");
+                        writer.flush();
+                    }
+                }
+            } catch (IOException ex) {
+                ex.printStackTrace();
+                if (clientSocket != null && !clientSocket.isClosed()) {
+                    try {
+                        clientSocket.close();
+                        writer.close();
+                        reader.close();
+                    } catch (IOException ex1) {
+                        ex1.printStackTrace();
+                    }
+                }
+            }
+        }
+    }
+
+    public void listen() {
+        new Thread(() -> {
+            try {
+                while (true) {
+                    if (reader.hasNext()) {
+                        String command = reader.nextLine();
+                        System.out.println(command);
+                    }
+                    if (clientSocket.isClosed()) {
+                        break;
+                    }
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }).start();
     }
 }
