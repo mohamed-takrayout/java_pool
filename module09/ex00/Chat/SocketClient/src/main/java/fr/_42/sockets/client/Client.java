@@ -23,20 +23,20 @@ public class Client {
                     try (Scanner scanner = new Scanner(System.in)) {
                         System.out.println(reader.readLine());
                         String command = scanner.nextLine();
-                        writer.write(command + "\r");
+                        writer.write(command + "\n");
                         writer.flush();
                         String name;
                         do {
                             System.out.println(reader.readLine());
                             name = scanner.nextLine();
-                            writer.write(name + "\r");
+                            writer.write(name + "\n");
                             writer.flush();
                         } while (name == null || name.isBlank());
                         String password;
                         do {
                             System.out.println(reader.readLine());
                             password = scanner.nextLine();
-                            writer.write(password + "\r");
+                            writer.write(password + "\n");
                             writer.flush();
                         } while (password == null || password.isBlank());
                         System.out.println(reader.readLine());

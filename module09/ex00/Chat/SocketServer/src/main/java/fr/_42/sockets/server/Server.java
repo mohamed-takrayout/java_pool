@@ -41,16 +41,26 @@ public class Server {
                                 writer.write("Enter username:\n");
                                 writer.flush();
                                 name = reader.readLine();
-                            } while (name == null || name.isBlank());
+                            } while (name != null && name.isBlank());
+                            if (name == null) {
+                                return;
+                            }
                             String password;
                             do {
                                 writer.write("Enter password:\n");
                                 writer.flush();
                                 password = reader.readLine();
-                            } while (password == null || password.isBlank());
-                            writer.write("Successful!\n");
+                            } while (password != null && password.isBlank());
+                            if (password == null) {
+                                return;
+                            }
+                            String result = usersService.signUp(name, password);
+                            if ("Successful!".equals(result)) {
+                                writer.write("Successful!\n");
+                            } else {
+                                writer.write("Signup failed please try again with a new username\n");
+                            }
                             writer.flush();
-                            usersService.signUp(name, password);
                         }
                     }
                 }
