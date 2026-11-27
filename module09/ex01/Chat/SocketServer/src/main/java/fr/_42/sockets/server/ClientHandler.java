@@ -41,8 +41,19 @@ public class ClientHandler implements Runnable {
             if (clientUser != null) {
                 isAuthenticated = true;
             } else {
-                writer.write("Error : Authentication failed, if you don't have accout please singUp first\n");
-                writer.flush();
+                sendCommand("Error : Authentication failed, if you don't have accout please singUp first");
+                sendCommand("Exit");
+            }
+        } else if (command.equalsIgnoreCase("Exit")) {
+            sendCommand("You have left the chat.");
+            sendCommand("Exit");
+            closeClientConnection();
+        } else {
+            if (!isAuthenticated() && !command.equalsIgnoreCase("exit")) {
+                sendCommand("You are not authenticated");
+                sendCommand("Available commands are :");
+                sendCommand("\tsignUp : to create account");
+                sendCommand("\tsignIn : to log into your account");
             }
         }
     }
@@ -50,36 +61,49 @@ public class ClientHandler implements Runnable {
     @Override
     public void run() {
         try {
-            writer.write("Hello from Server!\n");
-            writer.flush();
-            while (!isAuthenticated()) {
+            sendCommand("Hello from Server!");
+            while (!isAuthenticated() && !client.isClosed()) {
                 if (reader.hasNext()) {
                     String command = reader.nextLine();
+                    command = command.trim();
+                    if (command == null || command.isBlank()) {
+                        continue;
+                    }
                     authenticate(command);
                 }
             }
-            writer.write("Start messaging\n");
-            writer.flush();
+            if (client.isClosed()) {
+                return;
+            }
+            sendCommand("Start messaging");
             server.getClients().put(this, clientUser);
             while (true) {
                 try {
                     String text = reader.nextLine();
+                    if (text.equalsIgnoreCase("Exit") && isAuthenticated()) {
+                        sendCommand("You have left the chat.");
+                        sendCommand("Exit");
+                        closeClientConnection();
+                        break;
+                    }
+                    if (text.isBlank()) {
+                        continue;
+                    }
                     Message message = new Message(clientUser.getId(), text);
                     server.getMessagesRepositoryImpl().save(message);
-                    // System.out.println(text);
                     server.sendMessageToAllClients(clientUser.getUsername() + ": " + text);
                 } catch (Exception e) {
                     break;
                 }
             }
         } catch (IOException ex) {
-            ex.printStackTrace();
         } finally {
             server.getClients().remove(this);
         }
     }
 
-    public void close() {
+    public void closeClientConnection() {
+        server.getClients().remove(this);
         try {
             if (this.client != null && !this.client.isClosed()) {
                 this.client.close();
@@ -91,43 +115,46 @@ public class ClientHandler implements Runnable {
     private void signUp() throws IOException {
         String name;
         do {
-            writer.write("Enter username:\n");
-            writer.flush();
+            sendCommand("Enter username:");
             name = reader.nextLine();
         } while (name == null || name.isBlank());
         String password;
         do {
-            writer.write("Enter password:\n");
-            writer.flush();
+            sendCommand("Enter password:");
             password = reader.nextLine();
         } while (password == null || password.isBlank());
         if (server.getUsersService().signUp(name, password) != null) {
-            writer.write("Successful!\n");
-            writer.flush();
+            sendCommand("Successful!");
         } else {
-            writer.write("Signup failed please try again with a new username \n");
-            writer.flush();
+            sendCommand("Signup failed please try again with a new username");
         }
     }
 
     private User signIn() throws IOException {
-        String name;
+        String name = null;
         do {
-            writer.write("Enter username:\n");
-            writer.flush();
-            name = reader.nextLine();
+            sendCommand("Enter username:");
+            if (reader.hasNext()) {
+                name = reader.nextLine();
+            }
         } while (name == null || name.isBlank());
-        String password;
+        String password = null;
         do {
-            writer.write("Enter password:\n");
-            writer.flush();
-            password = reader.nextLine();
+            sendCommand("Enter password:");
+            if (reader.hasNext()) {
+                password = reader.nextLine();
+            }
         } while (password == null || password.isBlank());
         User user = server.getUsersService().signIn(name, password);
-        if (user != null) {
-            return user;
+        return user;
+    }
+
+    private void sendCommand(String command) {
+        try {
+            writer.write(command + "\n");
+            writer.flush();
+        } catch (IOException ex) {
         }
-        return null;
     }
 
     protected void sendMessage(String text) {
@@ -135,7 +162,6 @@ public class ClientHandler implements Runnable {
             writer.write(text + "\n");
             writer.flush();
         } catch (IOException ex) {
-            ex.printStackTrace();
         }
     }
 

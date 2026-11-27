@@ -40,11 +40,9 @@ public class UsersRepositoryImpl implements UsersRepository {
 
     @Override
     public User findById(Long id) {
-        User user;
         String sql = "select * from users where id=?";
         try {
-            user = jdbcTemplate.query(sql, new UserMapper(), id).getFirst();
-            return user;
+            return jdbcTemplate.query(sql, new UserMapper(), id).stream().findFirst().orElse(null);
         } catch (DataAccessException e) {
             System.err.println(e.getMessage());
         }

@@ -47,7 +47,7 @@ public class Server {
 
     private void cleanClients() {
         for (ClientHandler client : CLIENTS.keySet()) {
-            client.close();
+            client.closeClientConnection();
         }
         CLIENTS.clear();
     }

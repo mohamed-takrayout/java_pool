@@ -26,11 +26,9 @@ public class MessagesRepositoryImpl implements CrudRepository<Message> {
 
     @Override
     public Message findById(Long id) {
-        Message msg;
         String sql = "select * from messages where id=?";
         try {
-            msg = jdbcTemplate.query(sql, new MessageMapper(), id).getFirst();
-            return msg;
+            return jdbcTemplate.query(sql, new MessageMapper(), id).stream().findFirst().orElse(null);
         } catch (DataAccessException e) {
             System.err.println(e.getMessage());
         }
@@ -75,6 +73,7 @@ public class MessagesRepositoryImpl implements CrudRepository<Message> {
             Message msg = new Message();
             msg.setId(rs.getLong("id"));
             msg.setSender(rs.getLong("sender"));
+            msg.setText(rs.getString("text"));
             msg.setDate(rs.getTimestamp("date").toLocalDateTime());
             return msg;
         }
