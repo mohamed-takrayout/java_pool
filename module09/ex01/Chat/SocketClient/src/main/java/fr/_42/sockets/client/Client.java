@@ -12,6 +12,7 @@ public class Client {
     private Scanner reader;
     private BufferedWriter writer;
     private Socket clientSocket;
+    private boolean isBothReaderWriterOpen = true;
 
     public Client(int port) {
         this.PORT = port;
@@ -32,53 +33,57 @@ public class Client {
     public void sendMessage() {
         try (Scanner scanner = new Scanner(System.in)) {
             try {
-                while (true) {
-                    if (scanner.hasNext()) {
-                        String str = scanner.nextLine();
-                        if (str.equalsIgnoreCase("Exit")) {
-                            System.out.println("You have left the chat.");
-                            System.exit(0);
-                        }
-                        if (str.isBlank()) {
-                            continue;
-                        }
-                        if (clientSocket.isClosed()) {
-                            break;
-                        }
-                        writer.write(str + "\n");
-                        writer.flush();
+                while (isBothReaderWriterOpen) {
+                    String str = scanner.nextLine();
+                    if (clientSocket.isClosed() || clientSocket.isOutputShutdown()) {
+                        break;
                     }
+                    if (str.isBlank()) {
+                        continue;
+                    }
+                    sendMessage(str);
                 }
             } catch (IOException ex) {
-                ex.printStackTrace();
-                if (clientSocket != null && !clientSocket.isClosed()) {
-                    try {
-                        clientSocket.close();
-                        writer.close();
-                        reader.close();
-                    } catch (IOException ex1) {
-                        ex1.printStackTrace();
-                    }
-                }
+                System.err.println("Connection lost: " + ex.getMessage());
+                close();
             }
+            isBothReaderWriterOpen = false;
+            System.exit(0);
         }
     }
 
     public void listen() {
         new Thread(() -> {
             try {
-                while (true) {
-                    if (reader.hasNext()) {
-                        String command = reader.nextLine();
-                        System.out.println(command);
-                    }
-                    if (clientSocket.isClosed()) {
+                while (isBothReaderWriterOpen && reader.hasNext()) {
+                    String command = reader.nextLine();
+                    if (command.equalsIgnoreCase("Exit")) {
+                        close();
                         break;
                     }
+                    System.out.println(command);
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                if (!clientSocket.isClosed()) {
+                    System.err.println("Connection lost: " + e.getMessage());
+                }
             }
+            isBothReaderWriterOpen = false;
+            System.exit(0);
         }).start();
+    }
+
+    private void sendMessage(String str) throws IOException {
+        writer.write(str + "\n");
+        writer.flush();
+    }
+
+    private void close() {
+        try {
+            if (clientSocket != null && !clientSocket.isClosed()) {
+                clientSocket.close();
+            }
+        } catch (IOException ignored) {
+        }
     }
 }
