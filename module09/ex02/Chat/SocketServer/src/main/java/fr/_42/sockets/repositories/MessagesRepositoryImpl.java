@@ -2,6 +2,8 @@ package fr._42.sockets.repositories;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import javax.sql.DataSource;
@@ -50,14 +52,22 @@ public class MessagesRepositoryImpl implements CrudRepository<Message> {
 
     @Override
     public void save(Message msg) {
-        String sql = "INSERT INTO messages(sender, text) VALUES(?,?)";
-        jdbcTemplate.update(sql, msg.getSender(), msg.getText());
+        String sql = "INSERT INTO messages(sender, room_id, text) VALUES(?, ?, ?)";
+        jdbcTemplate.update(sql, msg.getSender(), msg.getRoomId(), msg.getText());
+    }
+
+    public List<Message> findRecentByRoom(Long roomId, int limit) {
+        String sql = "SELECT * FROM messages WHERE room_id=? ORDER BY date DESC, id DESC LIMIT ?";
+        List<Message> messages = jdbcTemplate.query(sql, new MessageMapper(), roomId, limit);
+        List<Message> lastNMessages = new ArrayList<>(messages);
+        Collections.reverse(lastNMessages);
+        return lastNMessages;
     }
 
     @Override
     public void update(Message msg) {
-        String sql = "UPDATE messages SET sender=?, text=? WHERE id=?";
-        jdbcTemplate.update(sql, msg.getSender(), msg.getText(), msg.getId());
+        String sql = "UPDATE messages SET sender=?, room_id=?, text=? WHERE id=?";
+        jdbcTemplate.update(sql, msg.getSender(), msg.getRoomId(), msg.getText(), msg.getId());
     }
 
     @Override
@@ -73,6 +83,7 @@ public class MessagesRepositoryImpl implements CrudRepository<Message> {
             Message msg = new Message();
             msg.setId(rs.getLong("id"));
             msg.setSender(rs.getLong("sender"));
+            msg.setRoomId(rs.getLong("room_id"));
             msg.setText(rs.getString("text"));
             msg.setDate(rs.getTimestamp("date").toLocalDateTime());
             return msg;

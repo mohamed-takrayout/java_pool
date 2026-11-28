@@ -7,6 +7,7 @@ public class Message {
 
     private Long id;
     private Long sender;
+    private Long roomId;
     private String text;
     private LocalDateTime date;
 
@@ -41,6 +42,14 @@ public class Message {
         this.sender = sender;
     }
 
+    public Long getRoomId() {
+        return roomId;
+    }
+
+    public void setRoomId(Long roomId) {
+        this.roomId = roomId;
+    }
+
     public String getText() {
         return text;
     }
@@ -59,7 +68,7 @@ public class Message {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, sender, text, date);
+        return Objects.hash(id, sender, roomId, text, date);
     }
 
     @Override
@@ -83,6 +92,9 @@ public class Message {
         if (!Objects.equals(this.sender, other.sender)) {
             return false;
         }
+        if (!Objects.equals(this.roomId, other.roomId)) {
+            return false;
+        }
         return Objects.equals(this.date, other.date);
     }
 
@@ -92,6 +104,7 @@ public class Message {
         sb.append("Message{");
         sb.append("id=").append(id);
         sb.append(", sender=").append(sender);
+        sb.append(", roomId=").append(roomId);
         sb.append(", text=").append(text);
         sb.append(", date=").append(date);
         sb.append('}');

@@ -23,13 +23,8 @@ public class UsersServiceImpl implements UsersService {
 
     @Override
     public String signUp(String username, String password) {
-        try {
-            User user;
-            user = new User(username, passwordEncoder.encode(password));
-            usersRepository.save(user);
-        } catch (Exception e) {
-            return null;
-        }
+        User user = new User(username, passwordEncoder.encode(password));
+        usersRepository.save(user);
         return "Successful!";
     }
 
